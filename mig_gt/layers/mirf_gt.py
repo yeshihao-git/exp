@@ -334,18 +334,22 @@ class MIGGT(nn.Module):
 
         self.ema_alpha = 0.1
 
-        self.sc = SpectralConv(64)
+        self.sc = SpectralConv()
 
       
 
     def forward(self, g, user_embeddings, item_v_feat, item_t_feat, item_embeddings=None, return_all=False):
+        item_v_feat, item_t_feat, f_t_feat = self.sc.spectrum_convolution(item_v_feat, item_t_feat)
 
         item_v_feat = self.input_feat_dropout(item_v_feat)
         item_t_feat = self.input_feat_dropout(item_t_feat)
 
-
+        # 文本、图像张量 经过 mlp处理
         encoded_t = self.t_ff(item_t_feat)
         encoded_v = self.v_ff(item_v_feat)
+
+        
+
 
 
         num_users = user_embeddings.size(0)
@@ -394,17 +398,14 @@ class MIGGT(nn.Module):
         
 
         combined_h = None
-        # for i, h in enumerate([emb_h, t_h, v_h]):
-        #     if h is not None:
-        #         # print("combine index:", i)
-        #         if combined_h is None:
-        #             combined_h = h
-        #         else:
-        #             combined_h  = combined_h + h
+        for i, h in enumerate([emb_h, t_h, v_h]):
+            if h is not None:
+                # print("combine index:", i)
+                if combined_h is None:
+                    combined_h = h
+                else:
+                    combined_h  = combined_h + h
 
-
-        v_h, t_h,f_h = self.sc.spectrum_convolution(t_h, v_h)
-        combined_h = f_h + emb_h
 
         combined_h = self.z_dropout(combined_h)
 
@@ -436,58 +437,33 @@ class MIGGT(nn.Module):
             return combined_h
   
 
-
-
 class SpectralConv(nn.Module):
-    def __init__(self, seq_len=64):
+    def __init__(self):
         super().__init__()
+        self.embedding_dim = 384
         # 初始化可学习权重（实部+虚部）
-        self.image_complex_weight = nn.Parameter(
-            torch.randn(seq_len // 2 + 1, 2, dtype=torch.float32) * 0.02
-        )
-        self.text_complex_weight = nn.Parameter(
-            torch.randn(seq_len // 2 + 1, 2, dtype=torch.float32) * 0.02
-        )
-        self.fusion_complex_weight = nn.Parameter(
-            torch.randn(seq_len // 2 + 1, 2, dtype=torch.float32) * 0.02
-        )
+        self.image_complex_weight = nn.Parameter(torch.randn(1, self.embedding_dim // 2 + 1, 2, dtype=torch.float32))
+        self.text_complex_weight = nn.Parameter(torch.randn(1, self.embedding_dim // 2 + 1, 2, dtype=torch.float32))
+        self.fusion_complex_weight = nn.Parameter(torch.randn(1, self.embedding_dim // 2 + 1, 2, dtype=torch.float32))
 
     def spectrum_convolution(self, image_embeds, text_embeds):
-        """
-        优化版本：支持 [N, 64] 形状的大批量输入
-        Args:
-            image_embeds: [batch, seq_len] 图像嵌入
-            text_embeds:  [batch, seq_len] 文本嵌入
-        """
-        # FFT变换 (自动处理批量维度)
-        image_fft = torch.fft.rfft(image_embeds, dim=1, norm='ortho')  # [26495, 33]
-        text_fft = torch.fft.rfft(text_embeds, dim=1, norm='ortho')    # [26495, 33]
+            """
+                Modality Denoising & Cross-Modality Fusion
+                """
+            image_fft = torch.fft.rfft(image_embeds, dim=1, norm='ortho')
+            text_fft = torch.fft.rfft(text_embeds, dim=1, norm='ortho')
 
-        # 获取复数权重
-        image_weight = torch.view_as_complex(self.image_complex_weight)  # [33]
-        text_weight = torch.view_as_complex(self.text_complex_weight)
-        fusion_weight = torch.view_as_complex(self.fusion_complex_weight)
+            image_complex_weight = torch.view_as_complex(self.image_complex_weight)
+            text_complex_weight = torch.view_as_complex(self.text_complex_weight)
+            fusion_complex_weight = torch.view_as_complex(self.fusion_complex_weight)
 
-        # 单模态去噪 (广播机制自动应用权重)
-        image_conv = torch.fft.irfft(
-            image_fft * image_weight,
-            n=image_embeds.size(1),
-            dim=1,
-            norm='ortho'
-        )
-        text_conv = torch.fft.irfft(
-            text_fft * text_weight,
-            n=text_embeds.size(1),
-            dim=1,
-            norm='ortho'
-        )
+            #   Uni-modal Denoising
+            image_conv = torch.fft.irfft(image_fft * image_complex_weight, n=image_embeds.shape[1], dim=1, norm='ortho')
+            text_conv = torch.fft.irfft(text_fft * text_complex_weight, n=text_embeds.shape[1], dim=1, norm='ortho')
 
-        # 跨模态融合 (元素级乘法)
-        fusion_conv = torch.fft.irfft(
-            image_fft * text_fft * fusion_weight,
-            n=text_embeds.size(1),
-            dim=1,
-            norm='ortho'
-        )
+            #   Cross-modality fusion
+            fusion_conv = torch.fft.irfft(text_fft * image_fft * fusion_complex_weight, n=text_embeds.shape[1], dim=1, norm='ortho')
 
-        return image_conv, text_conv, fusion_conv
+            return image_conv, text_conv, fusion_conv
+
+
