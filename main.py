@@ -365,25 +365,25 @@ for epoch in range(1, config.num_epochs + 1):
                 print("Early stopping at epoch {} ......".format(epoch))
                 break
 
-plt.figure(figsize=(8, 5))
-plt.plot(train_loss)
-plt.xlabel('Epochs')
-plt.ylabel('Loss')
-plt.title("Training Loss")
-plt.savefig("train_val_loss.png")
+# plt.figure(figsize=(8, 5))
+# plt.plot(train_loss)
+# plt.xlabel('Epochs')
+# plt.ylabel('Loss')
+# plt.title("Training Loss")
+# plt.savefig("train_val_loss.png")
 
-val_epochs = [i * config.validation_freq for i in range(len(valid_loss))]
-plt.figure(figsize=(8, 5))
-recall_10 = [v['recall@10'] for v in valid_loss]
-recall_20 = [v['recall@20'] for v in valid_loss]
-ndcg_10 = [v['ndcg@10'] for v in valid_loss]
-ndcg_20 = [v['ndcg@10'] for v in valid_loss]
-plt.plot(val_epochs, recall_10, marker='o', label='Recall@10')
-plt.plot(val_epochs, recall_20, marker='s', label='Recall@20')
-plt.plot(val_epochs, ndcg_10, marker='^', label='NDCG@10')
-plt.plot(val_epochs, ndcg_20, marker='x', label='NDCG@20')
-plt.xlabel('Epochs')
-plt.ylabel('Metrics')
-plt.title("Validation Metrics")
-plt.legend()
-plt.savefig("valid_metrics.png")
+# val_epochs = [i * config.validation_freq for i in range(len(valid_loss))]
+# plt.figure(figsize=(8, 5))
+# recall_10 = [v['recall@10'] for v in valid_loss]
+# recall_20 = [v['recall@20'] for v in valid_loss]
+# ndcg_10 = [v['ndcg@10'] for v in valid_loss]
+# ndcg_20 = [v['ndcg@10'] for v in valid_loss]
+# plt.plot(val_epochs, recall_10, marker='o', label='Recall@10')
+# plt.plot(val_epochs, recall_20, marker='s', label='Recall@20')
+# plt.plot(val_epochs, ndcg_10, marker='^', label='NDCG@10')
+# plt.plot(val_epochs, ndcg_20, marker='x', label='NDCG@20')
+# plt.xlabel('Epochs')
+# plt.ylabel('Metrics')
+# plt.title("Validation Metrics")
+# plt.legend()
+# plt.savefig("valid_metrics.png")
