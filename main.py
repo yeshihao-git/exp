@@ -324,19 +324,19 @@ for epoch in range(1, config.num_epochs + 1):
             # 额外多任务损失（按配置开关，默认0不影响原训练）
             if method != "mig":
                 # 1) 模态分布对齐（对 id, v, t, v+t）
-                aux_align_w = getattr(config, 'aux_align_weight', 0.0)
-                if aux_align_w > 0 and (user_emb_h is not None) and (item_emb_h is not None) and (user_t_h is not None) and (item_t_h is not None) and (user_v_h is not None) and (item_v_h is not None):
-                    emb_h_ui = torch.cat([user_emb_h, item_emb_h], dim=0)
-                    t_h_ui = torch.cat([user_t_h, item_t_h], dim=0)
-                    v_h_ui = torch.cat([user_v_h, item_v_h], dim=0)
-                    vt_fused = t_h_ui + v_h_ui
-                    loss = loss + align_loss_from_embeddings(
-                        result_embed=vt_fused,
-                        result_embed_guide=emb_h_ui,
-                        result_embed_v=v_h_ui,
-                        result_embed_t=t_h_ui,
-                        weight=aux_align_w,
-                    )
+                # aux_align_w = getattr(config, 'aux_align_weight', 0.0)
+                # if aux_align_w > 0 and (user_emb_h is not None) and (item_emb_h is not None) and (user_t_h is not None) and (item_t_h is not None) and (user_v_h is not None) and (item_v_h is not None):
+                #     emb_h_ui = torch.cat([user_emb_h, item_emb_h], dim=0)
+                #     t_h_ui = torch.cat([user_t_h, item_t_h], dim=0)
+                #     v_h_ui = torch.cat([user_v_h, item_v_h], dim=0)
+                #     vt_fused = t_h_ui + v_h_ui
+                #     loss = loss + align_loss_from_embeddings(
+                #         result_embed=vt_fused,
+                #         result_embed_guide=emb_h_ui,
+                #         result_embed_v=v_h_ui,
+                #         result_embed_t=t_h_ui,
+                #         weight=aux_align_w,
+                #     )
 
                 # 2) 图对比学习（两视图）——使用 z_memory_h 的头部作为视图示例（或你可替换为增广生成）
                 # aux_cl_w = getattr(config, 'aux_cl_weight', 0.0)
@@ -363,17 +363,17 @@ for epoch in range(1, config.num_epochs + 1):
                 #         )
 
                 # 3) 特征掩码一致性（对 user_h, item_h）
-                # aux_mask_w = getattr(config, 'aux_mask_weight', 0.0)
-                # aux_mask_drop = getattr(config, 'aux_mask_dropout', 0.5)
-                # if aux_mask_w > 0:
-                #     loss = loss + feature_mask_consistency_loss(
-                #         user_rep=user_h,
-                #         item_rep=item_h,
-                #         projection=None,
-                #         dropout=aux_mask_drop,
-                #         weight=aux_mask_w,
-                #         detach_targets=True,
-                #     )
+                aux_mask_w = getattr(config, 'aux_mask_weight', 0.0)
+                aux_mask_drop = getattr(config, 'aux_mask_dropout', 0.5)
+                if aux_mask_w > 0:
+                    loss = loss + feature_mask_consistency_loss(
+                        user_rep=user_h,
+                        item_rep=item_h,
+                        projection=None,
+                        dropout=aux_mask_drop,
+                        weight=aux_mask_w,
+                        detach_targets=True,
+                    )
 
             # 反向传播和优化
             optimizer.zero_grad()
