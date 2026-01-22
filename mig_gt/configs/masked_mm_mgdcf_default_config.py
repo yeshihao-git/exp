@@ -42,7 +42,12 @@ def load_masked_mm_mgdcf_default_config(dataset_name):
             bn=True,
             use_item_emb=False,
             num_clusters=5,
-            num_samples=10
+            num_samples=10,
+            aux_align_weight=0.1,
+            aux_cl_weight=0.001,
+            aux_cl_temperature=0.2,
+            aux_mask_weight=1.5,
+            aux_mask_dropout=0.5
         )
     elif dataset_name == "sports":
         config = MMMGDCFConfig(
@@ -85,7 +90,12 @@ def load_masked_mm_mgdcf_default_config(dataset_name):
             bn=True,
             use_item_emb=False,
             num_clusters=5,
-            num_samples=10
+            num_samples=10,
+            aux_align_weight=0.1,
+            aux_cl_weight=0.001,
+            aux_cl_temperature=0.2,
+            aux_mask_weight=1.5,
+            aux_mask_dropout=0.5
         )
 
     elif dataset_name == "clothing":
@@ -123,7 +133,12 @@ def load_masked_mm_mgdcf_default_config(dataset_name):
             bn=True,
             use_item_emb=False,
             num_clusters=0,
-            num_samples=20
+            num_samples=20,
+            aux_align_weight=0.1,
+            aux_cl_weight=0.001,
+            aux_cl_temperature=0.2,
+            aux_mask_weight=1.5,
+            aux_mask_dropout=0.5
         )
 
 

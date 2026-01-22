@@ -54,3 +54,9 @@ class MMMGDCFConfig(object):
 
 
 
+    # Auxiliary losses (all optional, default off)
+    aux_align_weight: float = 0.0
+    aux_cl_weight: float = 0.0
+    aux_cl_temperature: float = 0.2
+    aux_mask_weight: float = 0.0
+    aux_mask_dropout: float = 0.5
