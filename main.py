@@ -320,9 +320,11 @@ for epoch in range(1, config.num_epochs + 1):
                 unsmooth_logits = (pos_user_h.unsqueeze(1) @ pos_z_memory_h.permute(0, 2, 1)).squeeze(1)
                 unsmooth_loss = F.cross_entropy(unsmooth_logits, torch.zeros([batch_edges.size(0)], dtype=torch.long, device=device), reduction="none").sum()
                 loss = loss + unsmooth_loss
-
+ 
+ 
+            
             # 额外多任务损失（按配置开关，默认0不影响原训练）
-             if method != "mig":
+            if method != "mig":
                 # 1) 模态分布对齐（对 id, v, t, v+t）
                 # aux_align_w = getattr(config, 'aux_align_weight', 0.0)
                 # if aux_align_w > 0 and (user_emb_h is not None) and (item_emb_h is not None) and (user_t_h is not None) and (item_t_h is not None) and (user_v_h is not None) and (item_v_h is not None):
