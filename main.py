@@ -324,43 +324,43 @@ for epoch in range(1, config.num_epochs + 1):
             # 额外多任务损失（按配置开关，默认0不影响原训练）
             if method != "mig":
                 # 1) 模态分布对齐（对 id, v, t, v+t）
-                # aux_align_w = getattr(config, 'aux_align_weight', 0.0)
-                # if aux_align_w > 0 and (user_emb_h is not None) and (item_emb_h is not None) and (user_t_h is not None) and (item_t_h is not None) and (user_v_h is not None) and (item_v_h is not None):
-                #     emb_h_ui = torch.cat([user_emb_h, item_emb_h], dim=0)
-                #     t_h_ui = torch.cat([user_t_h, item_t_h], dim=0)
-                #     v_h_ui = torch.cat([user_v_h, item_v_h], dim=0)
-                #     vt_fused = t_h_ui + v_h_ui
-                #     loss = loss + align_loss_from_embeddings(
-                #         result_embed=vt_fused,
-                #         result_embed_guide=emb_h_ui,
-                #         result_embed_v=v_h_ui,
-                #         result_embed_t=t_h_ui,
-                #         weight=aux_align_w,
-                #     )
+                aux_align_w = getattr(config, 'aux_align_weight', 0.0)
+                if aux_align_w > 0 and (user_emb_h is not None) and (item_emb_h is not None) and (user_t_h is not None) and (item_t_h is not None) and (user_v_h is not None) and (item_v_h is not None):
+                    emb_h_ui = torch.cat([user_emb_h, item_emb_h], dim=0)
+                    t_h_ui = torch.cat([user_t_h, item_t_h], dim=0)
+                    v_h_ui = torch.cat([user_v_h, item_v_h], dim=0)
+                    vt_fused = t_h_ui + v_h_ui
+                    loss = loss + align_loss_from_embeddings(
+                        result_embed=vt_fused,
+                        result_embed_guide=emb_h_ui,
+                        result_embed_v=v_h_ui,
+                        result_embed_t=t_h_ui,
+                        weight=aux_align_w,
+                    )
 
                 # 2) 图对比学习（两视图）——使用 z_memory_h 的头部作为视图示例（或你可替换为增广生成）
-                aux_cl_w = getattr(config, 'aux_cl_weight', 0.0)
-                aux_cl_temp = getattr(config, 'aux_cl_temperature', 0.2)
-                if aux_cl_w > 0:
-                    # 视图选择：combined_h 与 emb_h/t_h/v_h 的简单组合用作两视图（可按需替换更强增广）
-                    # view1: combined_h；view2: (emb_h + t_h + v_h)
-                    view1 = torch.cat([user_h, item_h], dim=0)
-                    comp_list = []
-                    if user_emb_h is not None and item_emb_h is not None:
-                        comp_list.append(torch.cat([user_emb_h, item_emb_h], dim=0))
-                    if user_t_h is not None and item_t_h is not None:
-                        comp_list.append(torch.cat([user_t_h, item_t_h], dim=0))
-                    if user_v_h is not None and item_v_h is not None:
-                        comp_list.append(torch.cat([user_v_h, item_v_h], dim=0))
-                    if len(comp_list) > 0:
-                        view2 = sum(comp_list)
-                        loss = loss + graph_contrastive_loss_from_concat(
-                            result_embed_view1=view1,
-                            result_embed_view2=view2,
-                            num_users=num_users,
-                            temperature=aux_cl_temp,
-                            weight=aux_cl_w,
-                        )
+                # aux_cl_w = getattr(config, 'aux_cl_weight', 0.0)
+                # aux_cl_temp = getattr(config, 'aux_cl_temperature', 0.2)
+                # if aux_cl_w > 0:
+                #     # 视图选择：combined_h 与 emb_h/t_h/v_h 的简单组合用作两视图（可按需替换更强增广）
+                #     # view1: combined_h；view2: (emb_h + t_h + v_h)
+                #     view1 = torch.cat([user_h, item_h], dim=0)
+                #     comp_list = []
+                #     if user_emb_h is not None and item_emb_h is not None:
+                #         comp_list.append(torch.cat([user_emb_h, item_emb_h], dim=0))
+                #     if user_t_h is not None and item_t_h is not None:
+                #         comp_list.append(torch.cat([user_t_h, item_t_h], dim=0))
+                #     if user_v_h is not None and item_v_h is not None:
+                #         comp_list.append(torch.cat([user_v_h, item_v_h], dim=0))
+                #     if len(comp_list) > 0:
+                #         view2 = sum(comp_list)
+                #         loss = loss + graph_contrastive_loss_from_concat(
+                #             result_embed_view1=view1,
+                #             result_embed_view2=view2,
+                #             num_users=num_users,
+                #             temperature=aux_cl_temp,
+                #             weight=aux_cl_w,
+                #         )
 
                 # 3) 特征掩码一致性（对 user_h, item_h）
                 # aux_mask_w = getattr(config, 'aux_mask_weight', 0.0)
