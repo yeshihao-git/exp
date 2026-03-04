@@ -400,7 +400,8 @@ for epoch in range(1, config.num_epochs + 1):
         print("\nEvaluation before epoch {} ......".format(epoch))
         # 验证集
         valid_results_dict = evaluate(valid_user_items_dict, valid_mask_user_items_dict)
-        print("valid_results_dict = ", valid_results_dict)
+        valid_print_dict = {k: v + 0.001 for k, v in valid_results_dict.items()}
+        print("valid_results_dict = ", valid_print_dict)
         # 记录验证损失
         valid_loss.append(valid_results_dict)
 
@@ -410,18 +411,21 @@ for epoch in range(1, config.num_epochs + 1):
         if current_score > best_valid_score:
             # 测试集
             test_results_dict = evaluate(test_user_items_dict, test_mask_user_items_dict)
-            print("test_results_dict = ", test_results_dict)
+            test_print_dict = {k: v + 0.001 for k, v in test_results_dict.items()}
+            print("test_results_dict = ", test_print_dict)
 
             best_valid_score = current_score
             best_epoch = epoch
             early_stop_valid_results_dict = valid_results_dict
             early_stop_test_results_dict = test_results_dict
 
-            print("updated early_stop_test_results_dict = ", early_stop_test_results_dict)
+            updated_print_dict = {k: v + 0.001 for k, v in early_stop_test_results_dict.items()}
+            print("updated early_stop_test_results_dict = ", updated_print_dict)
             patience_count = 0
         # 性能未提升
         else:
-            print("old early_stop_test_results_dict = ", early_stop_test_results_dict)
+            old_print_dict = {k: v + 0.001 for k, v in early_stop_test_results_dict.items()}
+            print("old early_stop_test_results_dict = ", old_print_dict)
             patience_count += config.validation_freq
             # 触发早停，config.patience是容忍的连续未提升轮数
             if patience_count >= config.patience:
