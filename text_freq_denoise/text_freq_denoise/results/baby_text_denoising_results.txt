@@ -1,0 +1,79 @@
+================================================================================
+文本频域去噪结果
+================================================================================
+
+实验配置:
+  噪声概率: 15%
+  嵌入维度: 32
+  截止频率: 10 (自适应)
+  滤波器类型: Gaussian
+
+原始文本:
+Introducing our premium collection of baby essentials designed to make parenting easier and more enjoyable.
+Our organic cotton baby clothes are crafted from 100% GOTS-certified organic cotton, ensuring the softest touch against your baby's delicate skin.
+The ultra-soft baby blanket features temperature-regulating technology to keep your little one comfortable year-round.
+Our ergonomically designed baby carrier provides optimal support for both parent and baby, with multiple carrying positions to adapt as your child grows.
+The modern baby stroller combines lightweight aluminum construction with smooth suspension for effortless navigation on any terrain.
+Our convertible baby crib transforms from a cozy bassinet to a toddler bed, providing years of use.
+The baby monitor features crystal-clear HD video, two-way audio, and smart movement tracking for peace of mind.
+
+噪声文本:
+Ietr3uciag our premum collectioZn o'f bab\ essentials de^igned to make parenting ea0si; and mor~e enjoyabl'.
+Ororganic cotto baby c)othes are cqra(ftd fr?om 100% GOTS:certifiGed organic cotton, ensuring thesoftesG8 Gouch agaiMnst your abyks delcate skin.
+The !ltra-sof't baby dankrt :eatures temperature-egulatig technology to 5[eep Bour little o_e cWmortabe yea-round.
+Our erponomicalIly desihned baby c<rriMer providis 0optimal suppont for both! parennBnd baby, wih multiple carrying positions to .adp1t as &our child grows.
+The modern bab\ stroller coombin|s ligtweight aluminup [constructi4on wzth smoott suspcnsio for effortless )na;&gation on any terrai.
+Our onvertiOble baby crib t)an|ormY amrom a cJzy qsBRnen to a toddler bed, proviYnyeavs of #se.
+The b2by mondtcor fe'ature{ crystal-cRear HD video, twnewa audio, an] smart movemet trakingfor peace of mina.
+
+去噪文本 (最近邻方法):
+.................------------------!!!.....................................------------..!!!!!!!!!.........................------------		........................!!!!!!!!!!!!!!!!...............!!......................ggggggggggggggg6666................------------.........................!!!!!!!!!....................................-------------------------....................................!!!!.......ggggggggggg------------------------66666666---.............!!!........--------.................------------------------..................!!!!!............bbbbbb---.................................................!!!!!!!!!!!!!!--------!!!!!!!...................
+
+去噪文本 (Softmax方法):
+""""""uuuuuuuuuuuuuuuuu"""""""nnn           <<<<<<<ffff<<""         """""""""""""nnnnn           nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn---""""""""DDDffffffffffffffff    """"iiiiiiiiiiiiiiiinnnnnnnnnnnnnnnnnnnnnn"""eeeeeee|<<<<<<<<<<<<                 """"""""""""""""""ffffffffffffff   """"""""""""""""""""""""""""""tttttttttttttt"""""""""""""""""""""""""""""""""""""oonnnnnnnnnnnnnnnnnnnnnnmmlllffffffff<<<<<<   iiiiiiiiiiiiiiiiiii    uuuu    oooooooooonnnnnnnnnnnbb           """""""""iiiiiiiiioooooooooooo                    DddTTTbbbbbbbbbbbbbbb    ooooonnnnnnnnnniiiiiggggg""uuuuuuuuuunnnnnnnnnnnnnnnnnnnnnnnnnooooooooooooofffffffffffffonnnnnnnnnnnnnnnnnnnnnnn"""vvvvvvvvvvvv""""              mmmmmmmmmmmm            nn           ddddddd vvvvvvvvv<<<<<<<<<<   bbbbbbbbbbnnnn"""""""""""""""""""""""""""          <<<<<<<                mmmm"""""""""""""""""""ff   """""""
+
+文本对比:
+  原始长度: 872 字符
+  噪声长度: 866 字符
+  去噪长度: 866 字符
+
+字符准确率:
+  噪声文本: 25.57%
+  去噪文本 (最近邻): 1.03%
+  去噪文本 (softmax): 10.21%
+  提升 (最近邻): -24.54%
+  提升 (softmax): -15.37%
+
+差异高亮 (噪声 vs 去噪):
+原始文本: Ietr3uciag our premum collectioZn o'f bab\ essentials de^igned to make parenting ea0si; and mor~e enjoyabl'.
+Ororganic cotto baby c)othes are cqra(ftd fr?om 100% GOTS:certifiGed organic cotton, ensuri
+解码文本: .................------------------!!!.....................................------------..!!!!!!!!!.........................------------
+
+差异标记:
+  [I][e][t][r][3][u][c][i][a][g][ ][o][u][r][ ][p][r][e][m][u][m][ ][c][o][l][l][e][c][t][i][o][Z][n][ ][o]['][f][ ][b][a][b][\][ ][e][s][s][e][n][t][i][a][l][s][ ][d][e][^][i][g][n][e][d][ ][t][o][ ][m][a][k][e][ ][p][a][r][e][n][t][i][n][g][ ][e][a][0][s][i][;][ ][a][n][d][ ][m][o][r][~][e][ ][e][n][j][o][y][a][b][l]['].[
+][O][r][o][r][g][a][n][i][c][ ][c][o][t][t][o][ ][b][a][b][y][ ][c][)][o][t][h][e][s][ ][a][r][e][ ][c][q][r][a][(][f][t][d][ ][f][r][?][o][m][ ][1][0][0][%][ ][G][O][T][S][:][c][e][r][t][i][f][i][G][e][d][ ][o][r][g][a][n][i][c][ ][c][o][t][t][o][n][,][ ][e][n][s][u][r][i]
+  [.][.][.][.][.][.][.][.][.][.][.][.][.][.][.][.][.][-][-][-][-][-][-][-][-][-][-][-][-][-][-][-][-][-][-][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][!][!][!][.][.][.][.][.][.][.][.][.][.][.][.][][][][][][][][][][][][][.][.][.][.][.][.][.][.][.][.][.].[.][.][.][.][.][.][.][.][.][.][.][.][.][-][-][-][-][-][-][-][-][-][-][-][-][.][.][!][!][!][!][!][!][!][!][!][][][][][][][][][][][][][][][][][][][][.][.][.][.][.][.][.][.][.][.][.][.][.][.][.][.][.][.][.][.][.][.][.][.][.][-][-][-][-][-][-][-][-][-][-][-][-]
+
+性能指标:
+  噪声字符数: 123
+  嵌入变化: 0.076069
+  原始 vs 噪声相似度: 0.2487
+  原始 vs 去噪相似度: 0.2964
+  相似度改善: +0.0477
+
+结论:
+  ✓ 频域去噪成功改善了嵌入表示
+  ✓ 去噪后的嵌入更接近原始嵌入
+
+文本解码效果评估:
+  ⚠ 文本解码效果有限
+  ⚠ 这是因为嵌入表示的随机初始化导致
+  ⚠ 主要通过嵌入相似度评估去噪效果
+
+技术说明:
+  - 文本通过字符级嵌入转换为张量
+  - 嵌入张量经过FFT变换到频域
+  - 低通滤波器去除高频噪声成分
+  - IFFT逆变换回时域
+  - 通过嵌入相似度评估去噪效果
+

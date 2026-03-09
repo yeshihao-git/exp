@@ -454,3 +454,21 @@ plt.ylabel('Metrics')
 plt.title("Validation Metrics")
 plt.legend()
 plt.savefig("valid_metrics.png")
+
+final_result = {
+    "run_id": run_id,
+    "dataset": args.dataset,
+    "method": args.method,
+    "seed": args.seed,
+    "best_epoch": best_epoch,
+    "valid_results_dict": early_stop_valid_results_dict,
+    "test_results_dict": early_stop_test_results_dict,
+    "config": combined_config_dict,
+}
+
+with open(tmp_result_path, 'w') as f:
+    json.dump(final_result, f, indent=4)
+
+os.rename(tmp_result_path, result_path)
+
+print(f"\n结果已保存到: {result_path}")

@@ -1,0 +1,26 @@
+================================================================================
+噪声文本（噪声水平: 20%）
+================================================================================
+
+原始文本:
+Introducing our premium collection of baby essentials designed to make parenting easier and more enjoyable.
+Our organic cotton baby clothes are crafted from 100% GOTS-certified organic cotton, ensuring the softest touch against your baby's delicate skin.
+The ultra-soft baby blanket features temperature-regulating technology to keep your little one comfortable year-round.
+Our ergonomically designed baby carrier provides optimal support for both parent and baby, with multiple carrying positions to adapt as your child grows.
+The modern baby stroller combines lightweight aluminum construction with smooth suspension for effortless navigation on any terrain.
+Our convertible baby crib transforms from a cozy bassinet to a toddler bed, providing years of use.
+The baby monitor features crystal-clear HD video, two-way audio, and smart movement tracking for peace of mind.
+
+噪声文本:
+Intnoduci?g ouWr premi-m collection f b"aYy essential%designed to make paEenting easier and mre enj)yable.
+qOur organkc cotton bary clothes a%e crafded r7om 1E0% iGO>S-ctltified rg^nic coon, es<rin9 th cobthest teuc1 aa9inBt 5yur bwb>'Hs dell}ate skin.
+Te ulltJa-Ksofot baby lanket fe<tures temperature-reglatinq t^3hnolboy to keep yor littl oe c<mfrtable year-ouknd.
+ur 5rgun`micalyk deLsigJnZd Gbaby carrer dprovi<pBs optiml suppao[3S forbthparent J6nd qab$y, wgth mu9iplecarrying pQitions to }a]	 as your chld grows.
+he modrn baby Str6ollr rombiFn5eW lightweig,ht Yluminum constructfonVith Ioot) suspensin 2or( efrtless naviIation on any terrin.
+ur con<ertible Iaby crib transfm*ms from a coy ass]et to a todPler bedFrovid%i"ng years of use.R
+ohe baby molnitor \Deatures crystalDc`lear >D video, tjg-yBay audio, and smart movem:nt tracking foor e^cb$ XofmfnZ.
+
+文本对比（前100字符）:
+原始: Introducing our premium collection of baby essentials designed to make parenting easier and more enj
+噪声: Intnoduci?g ouWr premi-m collection f b"aYy essential%designed to make paEenting easier and mre enj)
+

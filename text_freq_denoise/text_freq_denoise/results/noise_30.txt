@@ -1,0 +1,27 @@
+================================================================================
+噪声文本（噪声水平: 30%）
+================================================================================
+
+原始文本:
+Introducing our premium collection of baby essentials designed to make parenting easier and more enjoyable.
+Our organic cotton baby clothes are crafted from 100% GOTS-certified organic cotton, ensuring the softest touch against your baby's delicate skin.
+The ultra-soft baby blanket features temperature-regulating technology to keep your little one comfortable year-round.
+Our ergonomically designed baby carrier provides optimal support for both parent and baby, with multiple carrying positions to adapt as your child grows.
+The modern baby stroller combines lightweight aluminum construction with smooth suspension for effortless navigation on any terrain.
+Our convertible baby crib transforms from a cozy bassinet to a toddler bed, providing years of use.
+The baby monitor features crystal-clear HD video, two-way audio, and smart movement tracking for peace of mind.
+
+噪声文本:
+nn.rodci{g oMur premiom coll9ctioxn o;f babyesse-tialReOBgnDd to make^ Harenting esier 2,ni Wmo^re ejo9yabl.
+OY o:rganYc c8ttoqb b4LbA cloSthes ar'i craft"d !rom u0A?% vOE-cXRtified oWrg*a@ic couttBn, ensuring the softest 0ouVh auaint Xkr oab^Ws e
+Icate sk=n.U
+;9e |ulf`La-go+ft bay blpnke%? \+aFurstem?perHXune$-r7gu-lating t@cD}ology to ke_epyow #ttl T!nce coL,f{rtP7le year~"rouPnd.
+Ou!r ergonmicalGy deigned 4aby carrCcrq provi&pes .Npt#imal Nuppr# foXr bo@th paTennt ah/basyQ wih QuviplM carHryinfg kpit+ions to^ adp asB yo $chilB grgwsa.
+whe m6den baby strFler combineS lghweight luminuMY?&s:*u2ti6n with smvo{tfh susp,nsqoE 	or^ eorNtles n"vigati5onon any terr'i-n'
+OurM contertiblme bay cib trafD;foZm, f4rom aoz. bXssinevt& <toa tod6ler bd, 1pNov\"din gee2 of use.
+The ba7y mniMtor f|eatBresx zc5st^al-clear HD vide, fto-way aZuvdiof and smamBmovemvnt tracNing o9r peace Gf mi;8.
+
+文本对比（前100字符）:
+原始: Introducing our premium collection of baby essentials designed to make parenting easier and more enj
+噪声: nn.rodci{g oMur premiom coll9ctioxn o;f babyesse-tialReOBgnDd to make^ Harenting esier 2,ni Wmo^re e
+

@@ -1,0 +1,710 @@
+=========================================
+辅助任务权重网格搜索实验
+数据集: baby
+方法: mig_gt
+网格大小: 3 x 3 = 9 个实验
+=========================================
+
+【实验 1/3*3】exp_cl0.5_mask0.5
+  aux_cl_weight = 0.0005 (0.5x)
+  aux_mask_weight = 0.75 (0.5x)
+07 Mar 15:35    INFO ██Server: 	hubu-virtual-machine
+07 Mar 15:35    INFO ██Dir: 	/medias/data/202321116012525_ysh/MIG-GT
+
+07 Mar 15:35    INFO 
+gpu_id=0
+use_gpu=True
+seed=[999]
+data_path=./data/
+inter_splitting_label=x_label
+filter_out_cod_start_users=True
+is_multimodal_model=True
+checkpoint_dir=saved
+save_recommended_topk=True
+recommend_topk=recommend_topk/
+embedding_size=64
+epochs=1000
+stopping_step=20
+train_batch_size=2048
+learner=adam
+learning_rate=0.001
+learning_rate_scheduler=[1.0, 50]
+eval_step=1
+training_neg_sample_num=1
+use_neg_sampling=True
+use_full_sampling=False
+NEG_PREFIX=neg__
+USER_ID_FIELD=userID
+ITEM_ID_FIELD=itemID
+TIME_FIELD=timestamp
+field_separator=	
+metrics=['Recall', 'NDCG', 'Precision', 'MAP']
+topk=[5, 10, 20, 50]
+valid_metric=Recall@20
+eval_batch_size=4096
+use_raw_features=False
+max_txt_len=32
+max_img_size=256
+vocab_size=30522
+type_vocab_size=2
+hidden_size=4
+pad_token_id=0
+max_position_embeddings=512
+layer_norm_eps=1e-12
+hidden_dropout_prob=0.1
+end2end=False
+hyper_parameters=['dropout', 'reg_weight', 'seed']
+inter_file_name=baby.inter
+vision_feature_file=image_feat.npy
+text_feature_file=text_feat.npy
+user_graph_dict_file=user_graph_dict.npy
+feat_embed_dim=64
+weight_size=[64, 64]
+lambda_coeff=0.9
+reg_weight=[0.0, 1e-05, 0.0001, 0.001]
+n_mm_layers=1
+n_ui_layers=2
+knn_k=10
+mm_image_weight=0.1
+dropout=[0.8, 0.9]
+model=FREEDOM
+dataset=baby
+valid_metric_bigger=True
+
+
+07 Mar 15:35    INFO baby
+The number of users: 19445
+Average actions of users: 8.269066598097197
+The number of items: 7050
+Average actions of items: 22.807375886524824
+The number of inters: 160792
+The sparsity of the dataset: 99.8827082752043%
+07 Mar 15:35    INFO 
+====Training====
+baby
+The number of users: 19445
+Average actions of users: 6.096734379017742
+The number of items: 7047
+Average actions of items: 16.82290336313325
+The number of inters: 118551
+The sparsity of the dataset: 99.9134846831415%
+07 Mar 15:35    INFO 
+====Validation====
+baby
+The number of users: 19445
+Average actions of users: 1.0572897917202366
+The number of items: 5483
+Average actions of items: 3.749589640707642
+The number of inters: 20559
+The sparsity of the dataset: 99.98071694707788%
+07 Mar 15:35    INFO 
+====Testing====
+baby
+The number of users: 19445
+Average actions of users: 1.1150424273592183
+The number of items: 5549
+Average actions of items: 3.907370697422959
+The number of inters: 21682
+The sparsity of the dataset: 99.97990552482683%
+generate argument --lr with type <class 'float'>
+generate argument --lr_decay with type <class 'float'>
+generate argument --lr_decay_min with type <class 'float'>
+generate argument --l2_coef with type <class 'float'>
+generate argument --batch_size with type <class 'int'>
+generate argument --num_epochs with type <class 'int'>
+generate argument --num_negs with type <class 'int'>
+generate argument --patience with type <class 'int'>
+generate argument --validation_freq with type <class 'int'>
+generate argument --embedding_size with type <class 'int'>
+generate argument --feat_hidden_units with type <class 'int'>
+generate argument --k_e with type <class 'int'>
+generate argument --k_t with type <class 'int'>
+generate argument --k_v with type <class 'int'>
+generate argument --alpha with type <class 'float'>
+generate argument --beta with type <class 'float'>
+generate argument --input_feat_drop_rate with type <class 'float'>
+generate argument --feat_drop_rate with type <class 'float'>
+generate argument --user_x_drop_rate with type <class 'float'>
+generate argument --item_x_drop_rate with type <class 'float'>
+generate argument --edge_drop_rate with type <class 'float'>
+generate argument --z_drop_rate with type <class 'float'>
+generate argument --use_dual with type <function parse_bool at 0x7f873406d4c0>
+generate argument --use_rp with type <function parse_bool at 0x7f873406d4c0>
+generate argument --mask_rate with type <class 'float'>
+generate argument --bn with type <function parse_bool at 0x7f873406d4c0>
+generate argument --use_item_emb with type <function parse_bool at 0x7f873406d4c0>
+generate argument --num_clusters with type <class 'int'>
+generate argument --num_samples with type <class 'int'>
+generate argument --aux_align_weight with type <class 'float'>
+generate argument --aux_cl_weight with type <class 'float'>
+generate argument --aux_cl_temperature with type <class 'float'>
+generate argument --aux_mask_weight with type <class 'float'>
+generate argument --aux_mask_dropout with type <class 'float'>
+set config.aux_cl_weight based on args.aux_cl_weight: 0.001 => 0.0005
+set config.aux_mask_weight based on args.aux_mask_weight: 1.5 => 0.75
+MMMGDCFConfig(lr=0.01, lr_decay=0.99, lr_decay_min=0.0, l2_coef=1e-05, batch_size=8000, num_epochs=300, num_negs=1, patience=100, validation_freq=20, embedding_size=64, feat_hidden_units=512, k_e=4, k_t=2, k_v=1, alpha=0.1, beta=0.9, input_feat_drop_rate=0.3, feat_drop_rate=0.3, user_x_drop_rate=0.3, item_x_drop_rate=0.3, edge_drop_rate=0.2, z_drop_rate=0.2, use_dual=False, use_rp=True, mask_rate=0.0, bn=True, use_item_emb=False, num_clusters=5, num_samples=10, aux_align_weight=0.0, aux_cl_weight=0.0005, aux_cl_temperature=0.2, aux_mask_weight=0.75, aux_mask_dropout=0.5)
+set seed: 42 ...
+cannot load c_ndcg_score, use Python version instead
+epoch = 1	loss = 12445.8955	mf_loss = 0.3353	l2_loss = 78123.7188	updated_lr = 0.0099	epoch_time = 1.7119s	pcount = 0
+epoch = 2	loss = 10655.5977	mf_loss = 0.2748	l2_loss = 93985.3750	updated_lr = 0.0098	epoch_time = 1.1229s	pcount = 0
+epoch = 3	loss = 9914.8604	mf_loss = 0.2582	l2_loss = 113738.9219	updated_lr = 0.0097	epoch_time = 1.1167s	pcount = 0
+epoch = 4	loss = 9211.6992	mf_loss = 0.2284	l2_loss = 129399.8828	updated_lr = 0.0096	epoch_time = 1.1145s	pcount = 0
+epoch = 5	loss = 8973.7246	mf_loss = 0.2259	l2_loss = 135434.4062	updated_lr = 0.0095	epoch_time = 1.1094s	pcount = 0
+epoch = 6	loss = 8376.3809	mf_loss = 0.1947	l2_loss = 140280.8750	updated_lr = 0.0094	epoch_time = 1.1051s	pcount = 0
+epoch = 7	loss = 8182.6401	mf_loss = 0.1995	l2_loss = 142920.7969	updated_lr = 0.0093	epoch_time = 1.1183s	pcount = 0
+epoch = 8	loss = 7883.4062	mf_loss = 0.1892	l2_loss = 145436.6250	updated_lr = 0.0092	epoch_time = 1.1179s	pcount = 0
+epoch = 9	loss = 7911.6733	mf_loss = 0.1930	l2_loss = 146819.2500	updated_lr = 0.0091	epoch_time = 1.0995s	pcount = 0
+epoch = 10	loss = 7358.1694	mf_loss = 0.1761	l2_loss = 148937.0156	updated_lr = 0.0090	epoch_time = 1.1128s	pcount = 0
+epoch = 11	loss = 7269.3013	mf_loss = 0.1790	l2_loss = 152252.2500	updated_lr = 0.0090	epoch_time = 1.1072s	pcount = 0
+epoch = 12	loss = 6866.7109	mf_loss = 0.1653	l2_loss = 154654.4844	updated_lr = 0.0089	epoch_time = 1.0949s	pcount = 0
+epoch = 13	loss = 6856.6782	mf_loss = 0.1682	l2_loss = 157385.9531	updated_lr = 0.0088	epoch_time = 1.1005s	pcount = 0
+epoch = 14	loss = 6768.4312	mf_loss = 0.1581	l2_loss = 161317.6250	updated_lr = 0.0087	epoch_time = 1.1123s	pcount = 0
+epoch = 15	loss = 6486.3838	mf_loss = 0.1475	l2_loss = 162216.6250	updated_lr = 0.0086	epoch_time = 1.1240s	pcount = 0
+epoch = 16	loss = 6533.4194	mf_loss = 0.1471	l2_loss = 165783.7812	updated_lr = 0.0085	epoch_time = 1.1008s	pcount = 0
+epoch = 17	loss = 6506.2178	mf_loss = 0.1484	l2_loss = 168453.6250	updated_lr = 0.0084	epoch_time = 1.1133s	pcount = 0
+epoch = 18	loss = 6419.2793	mf_loss = 0.1534	l2_loss = 168510.6406	updated_lr = 0.0083	epoch_time = 1.1138s	pcount = 0
+epoch = 19	loss = 6282.8647	mf_loss = 0.1453	l2_loss = 170573.3281	updated_lr = 0.0083	epoch_time = 1.1093s	pcount = 0
+epoch = 20	loss = 5922.9463	mf_loss = 0.1297	l2_loss = 173373.6094	updated_lr = 0.0082	epoch_time = 1.0937s	pcount = 0
+
+Evaluation before epoch 20 ......
+0it [00:00, ?it/s]215it [00:00, 2148.79it/s]439it [00:00, 2198.43it/s]663it [00:00, 2214.96it/s]889it [00:00, 2230.15it/s]1120it [00:00, 2258.66it/s]1346it [00:00, 2247.82it/s]1571it [00:00, 2241.25it/s]1796it [00:00, 2230.84it/s]2020it [00:00, 2222.67it/s]2249it [00:01, 2242.04it/s]2474it [00:01, 2227.77it/s]2697it [00:01, 2215.89it/s]2919it [00:01, 2177.83it/s]3144it [00:01, 2196.46it/s]3371it [00:01, 2215.53it/s]3605it [00:01, 2250.67it/s]3840it [00:01, 2279.60it/s]4073it [00:01, 2293.31it/s]4305it [00:01, 2299.73it/s]4538it [00:02, 2308.06it/s]4772it [00:02, 2316.34it/s]5004it [00:02, 2280.36it/s]5240it [00:02, 2301.46it/s]5475it [00:02, 2314.33it/s]5709it [00:02, 2319.52it/s]5947it [00:02, 2335.54it/s]6181it [00:02, 2323.70it/s]6417it [00:02, 2333.37it/s]6652it [00:02, 2336.18it/s]6886it [00:03, 2334.27it/s]7127it [00:03, 2354.43it/s]7363it [00:03, 2352.00it/s]7599it [00:03, 2294.97it/s]7838it [00:03, 2318.90it/s]8081it [00:03, 2347.55it/s]8317it [00:03, 2349.28it/s]8553it [00:03, 2352.40it/s]8792it [00:03, 2362.41it/s]9031it [00:03, 2369.09it/s]9268it [00:04, 2368.97it/s]9511it [00:04, 2386.15it/s]9752it [00:04, 2392.53it/s]9992it [00:04, 2394.15it/s]10232it [00:04, 2394.78it/s]10477it [00:04, 2408.77it/s]10720it [00:04, 2414.46it/s]10963it [00:04, 2416.74it/s]11209it [00:04, 2426.76it/s]11452it [00:04, 2399.47it/s]11693it [00:05, 2385.23it/s]11933it [00:05, 2387.38it/s]12172it [00:05, 2385.89it/s]12419it [00:05, 2409.50it/s]12666it [00:05, 2427.06it/s]12909it [00:05, 2416.89it/s]13154it [00:05, 2423.92it/s]13402it [00:05, 2439.28it/s]13650it [00:05, 2450.79it/s]13896it [00:05, 2443.63it/s]14148it [00:06, 2464.41it/s]14400it [00:06, 2480.71it/s]14652it [00:06, 2489.80it/s]14908it [00:06, 2508.47it/s]15162it [00:06, 2517.27it/s]15414it [00:06, 2511.63it/s]15667it [00:06, 2516.18it/s]15920it [00:06, 2520.27it/s]16175it [00:06, 2527.32it/s]16431it [00:06, 2536.11it/s]16685it [00:07, 2531.59it/s]16944it [00:07, 2547.50it/s]17199it [00:07, 2544.67it/s]17457it [00:07, 2553.94it/s]17717it [00:07, 2565.88it/s]17974it [00:07, 2563.73it/s]18237it [00:07, 2582.79it/s]18496it [00:07, 2580.51it/s]18761it [00:07, 2599.86it/s]19024it [00:07, 2605.95it/s]19285it [00:08, 2606.08it/s]19445it [00:08, 2393.58it/s]
+valid_results_dict =  {'precision@10': 0.00702725636410376, 'precision@20': 0.005885574697865608, 'recall@10': 0.05851300983237214, 'recall@20': 0.09341382899264103, 'ndcg@10': 0.03208419834197278, 'ndcg@20': 0.040967223023273484}
+0it [00:00, ?it/s]224it [00:00, 2234.77it/s]454it [00:00, 2272.15it/s]682it [00:00, 2262.89it/s]909it [00:00, 2244.88it/s]1143it [00:00, 2272.54it/s]1371it [00:00, 2266.06it/s]1598it [00:00, 2249.95it/s]1824it [00:00, 2244.87it/s]2049it [00:00, 2235.31it/s]2279it [00:01, 2249.35it/s]2504it [00:01, 2244.87it/s]2729it [00:01, 2214.20it/s]2951it [00:01, 2199.23it/s]3180it [00:01, 2220.55it/s]3407it [00:01, 2232.95it/s]3645it [00:01, 2276.53it/s]3879it [00:01, 2292.76it/s]4118it [00:01, 2319.26it/s]4352it [00:01, 2325.08it/s]4592it [00:02, 2345.35it/s]4827it [00:02, 2335.35it/s]5061it [00:02, 2328.56it/s]5300it [00:02, 2345.73it/s]5537it [00:02, 2348.84it/s]5777it [00:02, 2362.91it/s]6016it [00:02, 2369.20it/s]6253it [00:02, 2348.21it/s]6497it [00:02, 2373.23it/s]6735it [00:02, 2367.31it/s]6974it [00:03, 2371.67it/s]7215it [00:03, 2382.03it/s]7454it [00:03, 2360.34it/s]7691it [00:03, 2344.44it/s]7934it [00:03, 2364.62it/s]8178it [00:03, 2384.85it/s]8417it [00:03, 2384.33it/s]8660it [00:03, 2397.83it/s]8906it [00:03, 2414.83it/s]9149it [00:03, 2418.44it/s]9394it [00:04, 2426.84it/s]9637it [00:04, 2413.12it/s]9879it [00:04, 2410.30it/s]10124it [00:04, 2422.00it/s]10368it [00:04, 2425.72it/s]10614it [00:04, 2433.97it/s]10864it [00:04, 2450.59it/s]11110it [00:04, 2446.74it/s]11363it [00:04, 2470.45it/s]11611it [00:04, 2451.36it/s]11859it [00:05, 2457.21it/s]12105it [00:05, 2452.25it/s]12353it [00:05, 2457.37it/s]12605it [00:05, 2476.01it/s]12856it [00:05, 2484.56it/s]13109it [00:05, 2495.53it/s]13360it [00:05, 2498.82it/s]13612it [00:05, 2504.86it/s]13863it [00:05, 2494.68it/s]14119it [00:05, 2511.95it/s]14375it [00:06, 2526.17it/s]14631it [00:06, 2533.89it/s]14888it [00:06, 2543.90it/s]15144it [00:06, 2547.46it/s]15399it [00:06, 2545.47it/s]15654it [00:06, 2525.08it/s]15914it [00:06, 2546.14it/s]16169it [00:06, 2543.77it/s]16428it [00:06, 2556.25it/s]16686it [00:06, 2561.68it/s]16947it [00:07, 2575.94it/s]17205it [00:07, 2568.65it/s]17466it [00:07, 2579.24it/s]17729it [00:07, 2592.59it/s]17990it [00:07, 2596.63it/s]18257it [00:07, 2617.45it/s]18523it [00:07, 2629.39it/s]18790it [00:07, 2638.86it/s]19057it [00:07, 2646.66it/s]19325it [00:07, 2655.02it/s]19445it [00:08, 2428.68it/s]
+test_results_dict =  {'precision@10': 0.00781409102597052, 'precision@20': 0.006245564412445172, 'recall@10': 0.06307310774423144, 'recall@20': 0.09561166786700342, 'ndcg@10': 0.034490667628687584, 'ndcg@20': 0.0428946593373318}
+updated early_stop_test_results_dict =  {'precision@10': 0.00781409102597052, 'precision@20': 0.006245564412445172, 'recall@10': 0.06307310774423144, 'recall@20': 0.09561166786700342, 'ndcg@10': 0.034490667628687584, 'ndcg@20': 0.0428946593373318}
+epoch = 21	loss = 6299.2671	mf_loss = 0.1481	l2_loss = 174538.3750	updated_lr = 0.0081	epoch_time = 1.1221s	pcount = 0
+epoch = 22	loss = 6017.9663	mf_loss = 0.1351	l2_loss = 174425.0156	updated_lr = 0.0080	epoch_time = 1.1171s	pcount = 0
+epoch = 23	loss = 5917.6475	mf_loss = 0.1361	l2_loss = 177227.1250	updated_lr = 0.0079	epoch_time = 1.0667s	pcount = 0
+epoch = 24	loss = 6087.0615	mf_loss = 0.1458	l2_loss = 178569.8125	updated_lr = 0.0079	epoch_time = 1.1067s	pcount = 0
+epoch = 25	loss = 5689.8740	mf_loss = 0.1269	l2_loss = 177611.7344	updated_lr = 0.0078	epoch_time = 1.1045s	pcount = 0
+epoch = 26	loss = 5823.9863	mf_loss = 0.1341	l2_loss = 178898.1250	updated_lr = 0.0077	epoch_time = 1.1114s	pcount = 0
+epoch = 27	loss = 5566.0078	mf_loss = 0.1310	l2_loss = 178280.3906	updated_lr = 0.0076	epoch_time = 1.1393s	pcount = 0
+epoch = 28	loss = 5535.7461	mf_loss = 0.1269	l2_loss = 179467.7656	updated_lr = 0.0075	epoch_time = 1.1333s	pcount = 0
+epoch = 29	loss = 5782.7568	mf_loss = 0.1317	l2_loss = 178385.6562	updated_lr = 0.0075	epoch_time = 1.1047s	pcount = 0
+epoch = 30	loss = 5445.4360	mf_loss = 0.1181	l2_loss = 180810.0625	updated_lr = 0.0074	epoch_time = 1.1416s	pcount = 0
+epoch = 31	loss = 5596.3086	mf_loss = 0.1210	l2_loss = 179751.8125	updated_lr = 0.0073	epoch_time = 1.1083s	pcount = 0
+epoch = 32	loss = 5546.4844	mf_loss = 0.1220	l2_loss = 179869.0781	updated_lr = 0.0072	epoch_time = 1.1180s	pcount = 0
+epoch = 33	loss = 5458.2583	mf_loss = 0.1115	l2_loss = 179058.4219	updated_lr = 0.0072	epoch_time = 1.1069s	pcount = 0
+epoch = 34	loss = 5386.0513	mf_loss = 0.1218	l2_loss = 180984.0156	updated_lr = 0.0071	epoch_time = 1.1058s	pcount = 0
+epoch = 35	loss = 5251.3452	mf_loss = 0.1180	l2_loss = 182537.8438	updated_lr = 0.0070	epoch_time = 1.1120s	pcount = 0
+epoch = 36	loss = 5176.8413	mf_loss = 0.1159	l2_loss = 180090.1094	updated_lr = 0.0070	epoch_time = 1.0891s	pcount = 0
+epoch = 37	loss = 4992.2812	mf_loss = 0.1072	l2_loss = 181383.4375	updated_lr = 0.0069	epoch_time = 1.1015s	pcount = 0
+epoch = 38	loss = 5184.3833	mf_loss = 0.1175	l2_loss = 182240.9688	updated_lr = 0.0068	epoch_time = 1.0985s	pcount = 0
+epoch = 39	loss = 4999.7871	mf_loss = 0.1187	l2_loss = 181042.4375	updated_lr = 0.0068	epoch_time = 1.1151s	pcount = 0
+epoch = 40	loss = 5327.1909	mf_loss = 0.1184	l2_loss = 181936.5312	updated_lr = 0.0067	epoch_time = 1.0831s	pcount = 0
+
+Evaluation before epoch 40 ......
+0it [00:00, ?it/s]223it [00:00, 2222.25it/s]453it [00:00, 2262.96it/s]680it [00:00, 2259.23it/s]910it [00:00, 2270.53it/s]1140it [00:00, 2278.95it/s]1368it [00:00, 2265.64it/s]1595it [00:00, 2245.56it/s]1820it [00:00, 2243.37it/s]2045it [00:00, 2234.62it/s]2279it [00:01, 2258.51it/s]2505it [00:01, 2258.67it/s]2731it [00:01, 2231.99it/s]2955it [00:01, 2197.56it/s]3182it [00:01, 2216.66it/s]3413it [00:01, 2243.26it/s]3651it [00:01, 2281.54it/s]3881it [00:01, 2286.77it/s]4116it [00:01, 2304.48it/s]4348it [00:01, 2308.77it/s]4586it [00:02, 2329.93it/s]4820it [00:02, 2324.80it/s]5053it [00:02, 2312.70it/s]5291it [00:02, 2330.03it/s]5528it [00:02, 2340.99it/s]5766it [00:02, 2352.19it/s]6006it [00:02, 2365.78it/s]6243it [00:02, 2329.64it/s]6483it [00:02, 2349.48it/s]6719it [00:02, 2351.51it/s]6957it [00:03, 2358.84it/s]7200it [00:03, 2377.18it/s]7438it [00:03, 2357.35it/s]7674it [00:03, 2334.68it/s]7915it [00:03, 2355.95it/s]8154it [00:03, 2365.07it/s]8394it [00:03, 2374.30it/s]8639it [00:03, 2394.27it/s]8883it [00:03, 2407.85it/s]9124it [00:03, 2399.44it/s]9373it [00:04, 2425.32it/s]9619it [00:04, 2432.93it/s]9865it [00:04, 2438.05it/s]10109it [00:04, 2431.35it/s]10353it [00:04, 2433.03it/s]10600it [00:04, 2441.58it/s]10850it [00:04, 2458.60it/s]11096it [00:04, 2448.17it/s]11341it [00:04, 2432.16it/s]11585it [00:04, 2432.51it/s]11829it [00:05, 2411.77it/s]12074it [00:05, 2421.90it/s]12319it [00:05, 2430.03it/s]12572it [00:05, 2456.78it/s]12822it [00:05, 2469.53it/s]13076it [00:05, 2487.58it/s]13327it [00:05, 2493.79it/s]13580it [00:05, 2504.25it/s]13831it [00:05, 2498.50it/s]14085it [00:05, 2508.42it/s]14341it [00:06, 2523.15it/s]14597it [00:06, 2533.66it/s]14855it [00:06, 2546.05it/s]15111it [00:06, 2550.11it/s]15367it [00:06, 2544.01it/s]15622it [00:06, 2535.20it/s]15881it [00:06, 2551.49it/s]16143it [00:06, 2569.54it/s]16404it [00:06, 2578.96it/s]16662it [00:06, 2564.50it/s]16927it [00:07, 2588.59it/s]17186it [00:07, 2588.76it/s]17445it [00:07, 2584.80it/s]17710it [00:07, 2602.44it/s]17971it [00:07, 2596.47it/s]18237it [00:07, 2612.86it/s]18505it [00:07, 2630.44it/s]18777it [00:07, 2655.33it/s]19043it [00:07, 2653.79it/s]19310it [00:07, 2658.41it/s]19445it [00:08, 2426.36it/s]
+valid_results_dict =  {'precision@10': 0.007335818976600529, 'precision@20': 0.006057855489842971, 'recall@10': 0.06117313791034542, 'recall@20': 0.09661688033403128, 'ndcg@10': 0.03339394815818861, 'ndcg@20': 0.04238612023159267}
+0it [00:00, ?it/s]225it [00:00, 2248.15it/s]455it [00:00, 2273.87it/s]683it [00:00, 2274.85it/s]912it [00:00, 2279.64it/s]1145it [00:00, 2297.52it/s]1375it [00:00, 2291.80it/s]1605it [00:00, 2270.65it/s]1833it [00:00, 2261.10it/s]2060it [00:00, 2253.67it/s]2286it [00:01, 2227.47it/s]2512it [00:01, 2236.50it/s]2736it [00:01, 2208.72it/s]2957it [00:01, 2196.75it/s]3183it [00:01, 2214.40it/s]3416it [00:01, 2248.68it/s]3655it [00:01, 2289.37it/s]3885it [00:01, 2286.05it/s]4120it [00:01, 2303.15it/s]4356it [00:01, 2319.38it/s]4597it [00:02, 2346.23it/s]4832it [00:02, 2334.86it/s]5066it [00:02, 2332.39it/s]5305it [00:02, 2349.33it/s]5543it [00:02, 2358.23it/s]5783it [00:02, 2369.32it/s]6023it [00:02, 2377.70it/s]6261it [00:02, 2354.68it/s]6508it [00:02, 2388.92it/s]6747it [00:02, 2375.20it/s]6991it [00:03, 2392.02it/s]7235it [00:03, 2405.26it/s]7476it [00:03, 2377.19it/s]7714it [00:03, 2365.82it/s]7956it [00:03, 2380.34it/s]8200it [00:03, 2397.95it/s]8440it [00:03, 2393.27it/s]8680it [00:03, 2385.63it/s]8921it [00:03, 2391.88it/s]9169it [00:03, 2415.22it/s]9414it [00:04, 2423.95it/s]9661it [00:04, 2435.39it/s]9905it [00:04, 2425.72it/s]10148it [00:04, 2422.50it/s]10391it [00:04, 2422.09it/s]10640it [00:04, 2441.96it/s]10892it [00:04, 2463.66it/s]11139it [00:04, 2455.83it/s]11391it [00:04, 2472.79it/s]11639it [00:04, 2458.06it/s]11886it [00:05, 2461.01it/s]12133it [00:05, 2461.49it/s]12384it [00:05, 2475.20it/s]12640it [00:05, 2498.95it/s]12894it [00:05, 2508.56it/s]13146it [00:05, 2511.23it/s]13398it [00:05, 2511.81it/s]13653it [00:05, 2520.98it/s]13906it [00:05, 2511.06it/s]14161it [00:05, 2522.65it/s]14415it [00:06, 2525.30it/s]14668it [00:06, 2031.77it/s]14925it [00:06, 2168.04it/s]15180it [00:06, 2270.01it/s]15431it [00:06, 2335.01it/s]15686it [00:06, 2394.46it/s]15945it [00:06, 2448.68it/s]16206it [00:06, 2493.65it/s]16468it [00:06, 2528.59it/s]16726it [00:07, 2541.41it/s]16986it [00:07, 2557.68it/s]17243it [00:07, 2552.22it/s]17503it [00:07, 2565.91it/s]17763it [00:07, 2575.10it/s]18021it [00:07, 2573.80it/s]18287it [00:07, 2596.94it/s]18548it [00:07, 2599.88it/s]18815it [00:07, 2620.31it/s]19082it [00:07, 2632.43it/s]19348it [00:08, 2638.29it/s]19445it [00:08, 2408.45it/s]
+test_results_dict =  {'precision@10': 0.008066083826176212, 'precision@20': 0.006505271277963286, 'recall@10': 0.06512941262902694, 'recall@20': 0.10074490710283972, 'ndcg@10': 0.035563463966714615, 'ndcg@20': 0.04470762297369515}
+updated early_stop_test_results_dict =  {'precision@10': 0.008066083826176212, 'precision@20': 0.006505271277963286, 'recall@10': 0.06512941262902694, 'recall@20': 0.10074490710283972, 'ndcg@10': 0.035563463966714615, 'ndcg@20': 0.04470762297369515}
+epoch = 41	loss = 5000.8613	mf_loss = 0.1017	l2_loss = 182909.4062	updated_lr = 0.0066	epoch_time = 1.1373s	pcount = 0
+epoch = 42	loss = 4812.5312	mf_loss = 0.1121	l2_loss = 182110.7188	updated_lr = 0.0066	epoch_time = 1.1001s	pcount = 0
+epoch = 43	loss = 5170.9414	mf_loss = 0.1092	l2_loss = 182210.2500	updated_lr = 0.0065	epoch_time = 1.0917s	pcount = 0
+epoch = 44	loss = 5142.6895	mf_loss = 0.1108	l2_loss = 182459.0625	updated_lr = 0.0064	epoch_time = 1.1202s	pcount = 0
+epoch = 45	loss = 4982.9082	mf_loss = 0.1074	l2_loss = 183030.9375	updated_lr = 0.0064	epoch_time = 1.0824s	pcount = 0
+epoch = 46	loss = 5015.9458	mf_loss = 0.1123	l2_loss = 182796.6719	updated_lr = 0.0063	epoch_time = 1.1188s	pcount = 0
+epoch = 47	loss = 4971.5952	mf_loss = 0.1043	l2_loss = 182874.2344	updated_lr = 0.0062	epoch_time = 1.1138s	pcount = 0
+epoch = 48	loss = 4959.1826	mf_loss = 0.1099	l2_loss = 184702.6094	updated_lr = 0.0062	epoch_time = 1.1214s	pcount = 0
+epoch = 49	loss = 4838.4580	mf_loss = 0.1025	l2_loss = 183819.3438	updated_lr = 0.0061	epoch_time = 1.1259s	pcount = 0
+epoch = 50	loss = 4894.3638	mf_loss = 0.1097	l2_loss = 183154.3750	updated_lr = 0.0061	epoch_time = 1.1175s	pcount = 0
+epoch = 51	loss = 5013.4458	mf_loss = 0.1104	l2_loss = 183513.1719	updated_lr = 0.0060	epoch_time = 1.1129s	pcount = 0
+epoch = 52	loss = 4794.3628	mf_loss = 0.0995	l2_loss = 185786.2812	updated_lr = 0.0059	epoch_time = 1.1166s	pcount = 0
+epoch = 53	loss = 4589.3330	mf_loss = 0.1001	l2_loss = 183945.7500	updated_lr = 0.0059	epoch_time = 1.0900s	pcount = 0
+epoch = 54	loss = 4685.2529	mf_loss = 0.1037	l2_loss = 183433.9062	updated_lr = 0.0058	epoch_time = 1.0966s	pcount = 0
+epoch = 55	loss = 4661.5122	mf_loss = 0.1005	l2_loss = 183596.5156	updated_lr = 0.0058	epoch_time = 1.0992s	pcount = 0
+epoch = 56	loss = 4591.3262	mf_loss = 0.1006	l2_loss = 183641.7812	updated_lr = 0.0057	epoch_time = 1.1114s	pcount = 0
+epoch = 57	loss = 4852.3916	mf_loss = 0.1126	l2_loss = 183738.3438	updated_lr = 0.0056	epoch_time = 1.1010s	pcount = 0
+epoch = 58	loss = 4714.5015	mf_loss = 0.0942	l2_loss = 183981.5312	updated_lr = 0.0056	epoch_time = 1.1028s	pcount = 0
+epoch = 59	loss = 4747.4883	mf_loss = 0.0991	l2_loss = 185604.4531	updated_lr = 0.0055	epoch_time = 1.0927s	pcount = 0
+epoch = 60	loss = 4581.6772	mf_loss = 0.1006	l2_loss = 187078.9062	updated_lr = 0.0055	epoch_time = 1.0925s	pcount = 0
+
+Evaluation before epoch 60 ......
+0it [00:00, ?it/s]220it [00:00, 2199.55it/s]447it [00:00, 2239.67it/s]671it [00:00, 2237.29it/s]898it [00:00, 2246.78it/s]1129it [00:00, 2268.61it/s]1356it [00:00, 2255.48it/s]1582it [00:00, 2232.45it/s]1806it [00:00, 2227.08it/s]2029it [00:00, 2223.10it/s]2261it [00:01, 2251.44it/s]2487it [00:01, 2236.34it/s]2711it [00:01, 2220.05it/s]2934it [00:01, 2188.25it/s]3159it [00:01, 2202.67it/s]3385it [00:01, 2218.00it/s]3623it [00:01, 2264.40it/s]3857it [00:01, 2284.48it/s]4088it [00:01, 2290.48it/s]4318it [00:01, 2286.13it/s]4553it [00:02, 2304.36it/s]4784it [00:02, 2305.01it/s]5015it [00:02, 2302.10it/s]5250it [00:02, 2314.47it/s]5482it [00:02, 2315.86it/s]5719it [00:02, 2331.07it/s]5963it [00:02, 2362.79it/s]6200it [00:02, 2345.59it/s]6440it [00:02, 2358.45it/s]6676it [00:02, 2358.33it/s]6915it [00:03, 2365.14it/s]7156it [00:03, 2377.98it/s]7394it [00:03, 2368.54it/s]7631it [00:03, 2326.86it/s]7873it [00:03, 2352.66it/s]8117it [00:03, 2376.51it/s]8356it [00:03, 2379.32it/s]8599it [00:03, 2392.93it/s]8844it [00:03, 2408.10it/s]9088it [00:03, 2416.58it/s]9337it [00:04, 2436.28it/s]9582it [00:04, 2437.96it/s]9830it [00:04, 2447.50it/s]10075it [00:04, 2429.51it/s]10320it [00:04, 2434.76it/s]10567it [00:04, 2445.01it/s]10815it [00:04, 2452.02it/s]11061it [00:04, 2446.56it/s]11306it [00:04, 2433.25it/s]11552it [00:04, 2439.82it/s]11800it [00:05, 2451.70it/s]12046it [00:05, 2451.35it/s]12292it [00:05, 2452.20it/s]12547it [00:05, 2479.05it/s]12797it [00:05, 2484.93it/s]13050it [00:05, 2497.76it/s]13304it [00:05, 2508.33it/s]13555it [00:05, 2504.71it/s]13806it [00:05, 2497.92it/s]14059it [00:05, 2505.49it/s]14317it [00:06, 2526.26it/s]14574it [00:06, 2539.21it/s]14830it [00:06, 2544.98it/s]15085it [00:06, 2527.32it/s]15338it [00:06, 2527.54it/s]15594it [00:06, 2537.06it/s]15852it [00:06, 2548.03it/s]16112it [00:06, 2560.20it/s]16373it [00:06, 2572.04it/s]16633it [00:06, 2577.84it/s]16896it [00:07, 2591.20it/s]17156it [00:07, 2580.55it/s]17415it [00:07, 2572.89it/s]17678it [00:07, 2587.37it/s]17941it [00:07, 2599.94it/s]18209it [00:07, 2621.37it/s]18476it [00:07, 2634.88it/s]18749it [00:07, 2660.99it/s]19017it [00:07, 2666.02it/s]19284it [00:07, 2658.26it/s]19445it [00:08, 2424.21it/s]
+valid_results_dict =  {'precision@10': 0.007438673180766118, 'precision@20': 0.006214708151195495, 'recall@10': 0.0622813919602297, 'recall@20': 0.09976330064038988, 'ndcg@10': 0.03473344634767001, 'ndcg@20': 0.04425666339828318}
+0it [00:00, ?it/s]225it [00:00, 2247.62it/s]456it [00:00, 2281.73it/s]685it [00:00, 2280.36it/s]914it [00:00, 2241.12it/s]1146it [00:00, 2268.67it/s]1373it [00:00, 2267.74it/s]1600it [00:00, 2260.64it/s]1827it [00:00, 2258.50it/s]2053it [00:00, 2254.23it/s]2284it [00:01, 2269.36it/s]2511it [00:01, 2269.40it/s]2738it [00:01, 2243.23it/s]2963it [00:01, 2217.34it/s]3193it [00:01, 2241.29it/s]3427it [00:01, 2269.97it/s]3667it [00:01, 2307.12it/s]3900it [00:01, 2313.36it/s]4142it [00:01, 2342.91it/s]4378it [00:01, 2347.62it/s]4618it [00:02, 2363.16it/s]4855it [00:02, 2342.80it/s]5090it [00:02, 2337.42it/s]5328it [00:02, 2347.40it/s]5564it [00:02, 2348.63it/s]5807it [00:02, 2372.85it/s]6046it [00:02, 2375.70it/s]6284it [00:02, 2365.31it/s]6529it [00:02, 2389.30it/s]6768it [00:02, 2377.12it/s]7011it [00:03, 2392.66it/s]7253it [00:03, 2396.98it/s]7493it [00:03, 2359.97it/s]7730it [00:03, 2362.51it/s]7967it [00:03, 2363.97it/s]8212it [00:03, 2387.52it/s]8452it [00:03, 2391.14it/s]8698it [00:03, 2410.34it/s]8947it [00:03, 2432.06it/s]9191it [00:03, 2432.84it/s]9441it [00:04, 2451.16it/s]9688it [00:04, 2455.63it/s]9934it [00:04, 2439.48it/s]10181it [00:04, 2446.71it/s]10426it [00:04, 2443.04it/s]10674it [00:04, 2450.78it/s]10924it [00:04, 2463.86it/s]11172it [00:04, 2468.28it/s]11424it [00:04, 2480.86it/s]11673it [00:04, 2472.06it/s]11923it [00:05, 2479.84it/s]12171it [00:05, 2477.66it/s]12422it [00:05, 2486.86it/s]12680it [00:05, 2512.77it/s]12932it [00:05, 2511.59it/s]13188it [00:05, 2522.56it/s]13441it [00:05, 2520.13it/s]13698it [00:05, 2532.41it/s]13952it [00:05, 2521.43it/s]14208it [00:05, 2531.64it/s]14466it [00:06, 2544.38it/s]14721it [00:06, 2542.08it/s]14982it [00:06, 2560.19it/s]15239it [00:06, 2561.50it/s]15496it [00:06, 2552.80it/s]15752it [00:06, 2545.15it/s]16015it [00:06, 2569.67it/s]16274it [00:06, 2573.19it/s]16534it [00:06, 2578.42it/s]16795it [00:06, 2585.83it/s]17055it [00:07, 2589.75it/s]17317it [00:07, 2598.14it/s]17580it [00:07, 2606.53it/s]17841it [00:07, 2604.43it/s]18104it [00:07, 2611.53it/s]18368it [00:07, 2618.63it/s]18638it [00:07, 2642.46it/s]18905it [00:07, 2649.16it/s]19172it [00:07, 2653.48it/s]19438it [00:07, 2639.70it/s]19445it [00:07, 2444.02it/s]
+test_results_dict =  {'precision@10': 0.008225507842632877, 'precision@20': 0.0065644124453585005, 'recall@10': 0.06656386144069354, 'recall@20': 0.10165310749934045, 'ndcg@10': 0.037012843838611954, 'ndcg@20': 0.046047749118585626}
+updated early_stop_test_results_dict =  {'precision@10': 0.008225507842632877, 'precision@20': 0.0065644124453585005, 'recall@10': 0.06656386144069354, 'recall@20': 0.10165310749934045, 'ndcg@10': 0.037012843838611954, 'ndcg@20': 0.046047749118585626}
+epoch = 61	loss = 4477.5415	mf_loss = 0.0997	l2_loss = 187143.7812	updated_lr = 0.0054	epoch_time = 1.0922s	pcount = 0
+epoch = 62	loss = 4449.9595	mf_loss = 0.0954	l2_loss = 185460.7188	updated_lr = 0.0054	epoch_time = 1.1178s	pcount = 0
+epoch = 63	loss = 4426.8853	mf_loss = 0.0993	l2_loss = 185592.4062	updated_lr = 0.0053	epoch_time = 1.0942s	pcount = 0
+epoch = 64	loss = 4455.1338	mf_loss = 0.0977	l2_loss = 186531.7969	updated_lr = 0.0053	epoch_time = 1.1537s	pcount = 0
+epoch = 65	loss = 4488.8066	mf_loss = 0.1006	l2_loss = 186579.3438	updated_lr = 0.0052	epoch_time = 1.1100s	pcount = 0
+epoch = 66	loss = 4479.3462	mf_loss = 0.0963	l2_loss = 185504.3906	updated_lr = 0.0052	epoch_time = 1.0974s	pcount = 0
+epoch = 67	loss = 4328.5469	mf_loss = 0.0977	l2_loss = 184848.7500	updated_lr = 0.0051	epoch_time = 1.1060s	pcount = 0
+epoch = 68	loss = 4475.7485	mf_loss = 0.0892	l2_loss = 186226.0156	updated_lr = 0.0050	epoch_time = 1.0958s	pcount = 0
+epoch = 69	loss = 4337.7705	mf_loss = 0.0928	l2_loss = 187146.3594	updated_lr = 0.0050	epoch_time = 1.0966s	pcount = 0
+epoch = 70	loss = 4179.7905	mf_loss = 0.0816	l2_loss = 186096.1094	updated_lr = 0.0049	epoch_time = 1.0872s	pcount = 0
+epoch = 71	loss = 4343.6997	mf_loss = 0.0881	l2_loss = 186822.6250	updated_lr = 0.0049	epoch_time = 1.0911s	pcount = 0
+epoch = 72	loss = 4296.2671	mf_loss = 0.0876	l2_loss = 186695.4062	updated_lr = 0.0048	epoch_time = 1.1087s	pcount = 0
+epoch = 73	loss = 4338.0576	mf_loss = 0.0914	l2_loss = 187205.7812	updated_lr = 0.0048	epoch_time = 1.1254s	pcount = 0
+epoch = 74	loss = 4362.4473	mf_loss = 0.0914	l2_loss = 187775.7812	updated_lr = 0.0048	epoch_time = 1.1212s	pcount = 0
+epoch = 75	loss = 4301.4463	mf_loss = 0.0900	l2_loss = 187855.0000	updated_lr = 0.0047	epoch_time = 1.1145s	pcount = 0
+epoch = 76	loss = 4274.1030	mf_loss = 0.0934	l2_loss = 187692.0469	updated_lr = 0.0047	epoch_time = 1.0904s	pcount = 0
+epoch = 77	loss = 4189.9585	mf_loss = 0.0953	l2_loss = 187878.1094	updated_lr = 0.0046	epoch_time = 1.0932s	pcount = 0
+epoch = 78	loss = 4092.7029	mf_loss = 0.0868	l2_loss = 187172.9062	updated_lr = 0.0046	epoch_time = 1.1048s	pcount = 0
+epoch = 79	loss = 4213.8267	mf_loss = 0.0896	l2_loss = 188103.7031	updated_lr = 0.0045	epoch_time = 1.1191s	pcount = 0
+epoch = 80	loss = 4175.4043	mf_loss = 0.0887	l2_loss = 187572.7812	updated_lr = 0.0045	epoch_time = 1.1144s	pcount = 0
+
+Evaluation before epoch 80 ......
+0it [00:00, ?it/s]223it [00:00, 2227.37it/s]453it [00:00, 2268.18it/s]680it [00:00, 2263.80it/s]909it [00:00, 2273.45it/s]1143it [00:00, 2293.11it/s]1373it [00:00, 2282.68it/s]1602it [00:00, 2268.67it/s]1829it [00:00, 2261.44it/s]2056it [00:00, 2255.52it/s]2287it [00:01, 2271.41it/s]2516it [00:01, 2274.60it/s]2744it [00:01, 2242.39it/s]2969it [00:01, 2210.72it/s]3198it [00:01, 2231.65it/s]3432it [00:01, 2262.40it/s]3671it [00:01, 2299.70it/s]3903it [00:01, 2303.56it/s]4143it [00:01, 2331.66it/s]4380it [00:01, 2342.31it/s]4621it [00:02, 2361.49it/s]4858it [00:02, 2339.07it/s]5092it [00:02, 2334.90it/s]5328it [00:02, 2338.91it/s]5562it [00:02, 2319.03it/s]5799it [00:02, 2333.04it/s]6033it [00:02, 2323.18it/s]6266it [00:02, 2315.90it/s]6510it [00:02, 2352.47it/s]6746it [00:02, 2342.45it/s]6988it [00:03, 2363.95it/s]7228it [00:03, 2374.10it/s]7466it [00:03, 2348.51it/s]7701it [00:03, 2337.06it/s]7942it [00:03, 2356.06it/s]8181it [00:03, 2365.51it/s]8420it [00:03, 2369.82it/s]8664it [00:03, 2388.28it/s]8907it [00:03, 2398.99it/s]9151it [00:03, 2410.69it/s]9396it [00:04, 2421.19it/s]9642it [00:04, 2430.06it/s]9886it [00:04, 2428.09it/s]10129it [00:04, 2419.18it/s]10371it [00:04, 2416.42it/s]10617it [00:04, 2426.17it/s]10866it [00:04, 2443.58it/s]11111it [00:04, 2435.72it/s]11355it [00:04, 2410.18it/s]11597it [00:04, 2382.74it/s]11846it [00:05, 2412.99it/s]12090it [00:05, 2418.56it/s]12335it [00:05, 2426.47it/s]12587it [00:05, 2449.66it/s]12835it [00:05, 2457.93it/s]13085it [00:05, 2469.70it/s]13335it [00:05, 2478.61it/s]13585it [00:05, 2483.28it/s]13834it [00:05, 2474.78it/s]14085it [00:05, 2484.58it/s]14339it [00:06, 2498.90it/s]14593it [00:06, 2510.30it/s]14848it [00:06, 2521.35it/s]15101it [00:06, 2520.16it/s]15354it [00:06, 2518.51it/s]15607it [00:06, 2518.33it/s]15864it [00:06, 2533.21it/s]16124it [00:06, 2550.58it/s]16384it [00:06, 2564.65it/s]16641it [00:06, 2556.83it/s]16901it [00:07, 2569.59it/s]17158it [00:07, 2561.29it/s]17419it [00:07, 2575.73it/s]17682it [00:07, 2591.05it/s]17942it [00:07, 2587.65it/s]18205it [00:07, 2599.44it/s]18468it [00:07, 2605.94it/s]18737it [00:07, 2629.40it/s]19003it [00:07, 2638.33it/s]19269it [00:07, 2642.50it/s]19445it [00:08, 2420.87it/s]
+valid_results_dict =  {'precision@10': 0.007541527384931706, 'precision@20': 0.006230136281820333, 'recall@10': 0.06297063757362036, 'recall@20': 0.10018892113286562, 'ndcg@10': 0.034803090169668385, 'ndcg@20': 0.044245468016229805}
+0it [00:00, ?it/s]224it [00:00, 2236.98it/s]454it [00:00, 2272.26it/s]682it [00:00, 2260.86it/s]910it [00:00, 2265.65it/s]1143it [00:00, 2284.15it/s]1372it [00:00, 2275.62it/s]1600it [00:00, 2254.53it/s]1826it [00:00, 2245.44it/s]2051it [00:00, 2241.63it/s]2281it [00:01, 2256.70it/s]2507it [00:01, 2254.94it/s]2733it [00:01, 2229.96it/s]2957it [00:01, 2202.18it/s]3184it [00:01, 2221.19it/s]3411it [00:01, 2232.82it/s]3646it [00:01, 2266.11it/s]3881it [00:01, 2289.35it/s]4119it [00:01, 2313.70it/s]4355it [00:01, 2325.63it/s]4593it [00:02, 2341.35it/s]4828it [00:02, 2335.86it/s]5062it [00:02, 2330.09it/s]5302it [00:02, 2349.58it/s]5538it [00:02, 2350.46it/s]5775it [00:02, 2354.54it/s]6011it [00:02, 2351.20it/s]6247it [00:02, 2336.69it/s]6489it [00:02, 2360.73it/s]6726it [00:02, 2355.16it/s]6962it [00:03, 2355.01it/s]7205it [00:03, 2374.10it/s]7443it [00:03, 2354.87it/s]7679it [00:03, 2341.99it/s]7921it [00:03, 2363.13it/s]8164it [00:03, 2381.93it/s]8404it [00:03, 2383.97it/s]8648it [00:03, 2398.65it/s]8893it [00:03, 2409.00it/s]9137it [00:03, 2417.72it/s]9383it [00:04, 2427.23it/s]9627it [00:04, 2430.10it/s]9871it [00:04, 2427.07it/s]10114it [00:04, 2426.85it/s]10359it [00:04, 2431.76it/s]10606it [00:04, 2441.96it/s]10854it [00:04, 2451.02it/s]11100it [00:04, 2447.86it/s]11350it [00:04, 2461.84it/s]11597it [00:04, 2460.45it/s]11844it [00:05, 2460.76it/s]12091it [00:05, 2452.52it/s]12337it [00:05, 2453.07it/s]12587it [00:05, 2463.94it/s]12835it [00:05, 2467.15it/s]13082it [00:05, 2467.00it/s]13329it [00:05, 2461.86it/s]13576it [00:05, 2457.08it/s]13822it [00:05, 2455.83it/s]14076it [00:05, 2476.34it/s]14332it [00:06, 2498.75it/s]14588it [00:06, 2514.41it/s]14845it [00:06, 2528.38it/s]15099it [00:06, 2529.92it/s]15352it [00:06, 2521.71it/s]15605it [00:06, 2519.00it/s]15859it [00:06, 2524.07it/s]16116it [00:06, 2537.40it/s]16374it [00:06, 2548.73it/s]16631it [00:06, 2552.50it/s]16892it [00:07, 2567.42it/s]17149it [00:07, 2563.09it/s]17409it [00:07, 2572.46it/s]17672it [00:07, 2589.20it/s]17931it [00:07, 2584.45it/s]18196it [00:07, 2603.54it/s]18459it [00:07, 2608.85it/s]18728it [00:07, 2630.60it/s]18993it [00:07, 2634.42it/s]19257it [00:07, 2636.02it/s]19445it [00:08, 2422.76it/s]
+test_results_dict =  {'precision@10': 0.008215222422216317, 'precision@20': 0.006613268192337154, 'recall@10': 0.06639366222189572, 'recall@20': 0.10266017705616574, 'ndcg@10': 0.03642234167236055, 'ndcg@20': 0.045724853143343014}
+updated early_stop_test_results_dict =  {'precision@10': 0.008215222422216317, 'precision@20': 0.006613268192337154, 'recall@10': 0.06639366222189572, 'recall@20': 0.10266017705616574, 'ndcg@10': 0.03642234167236055, 'ndcg@20': 0.045724853143343014}
+epoch = 81	loss = 4165.6440	mf_loss = 0.0890	l2_loss = 189387.0625	updated_lr = 0.0044	epoch_time = 1.0872s	pcount = 0
+epoch = 82	loss = 4144.1978	mf_loss = 0.0943	l2_loss = 189566.7812	updated_lr = 0.0044	epoch_time = 1.1055s	pcount = 0
+epoch = 83	loss = 4095.0667	mf_loss = 0.0855	l2_loss = 187790.6562	updated_lr = 0.0043	epoch_time = 1.0944s	pcount = 0
+epoch = 84	loss = 4041.7983	mf_loss = 0.0838	l2_loss = 188828.7188	updated_lr = 0.0043	epoch_time = 1.0885s	pcount = 0
+epoch = 85	loss = 4189.3574	mf_loss = 0.0887	l2_loss = 188524.7500	updated_lr = 0.0043	epoch_time = 1.1092s	pcount = 0
+epoch = 86	loss = 3931.5447	mf_loss = 0.0849	l2_loss = 189318.5156	updated_lr = 0.0042	epoch_time = 1.1094s	pcount = 0
+epoch = 87	loss = 4030.7007	mf_loss = 0.0830	l2_loss = 189887.7500	updated_lr = 0.0042	epoch_time = 1.1151s	pcount = 0
+epoch = 88	loss = 3894.2002	mf_loss = 0.0745	l2_loss = 188247.7500	updated_lr = 0.0041	epoch_time = 1.1095s	pcount = 0
+epoch = 89	loss = 4048.3867	mf_loss = 0.0837	l2_loss = 189240.2500	updated_lr = 0.0041	epoch_time = 1.0830s	pcount = 0
+epoch = 90	loss = 3840.8252	mf_loss = 0.0808	l2_loss = 189384.5938	updated_lr = 0.0040	epoch_time = 1.1130s	pcount = 0
+epoch = 91	loss = 4009.7910	mf_loss = 0.0828	l2_loss = 190745.5938	updated_lr = 0.0040	epoch_time = 1.1071s	pcount = 0
+epoch = 92	loss = 4060.9624	mf_loss = 0.0918	l2_loss = 190356.2812	updated_lr = 0.0040	epoch_time = 1.1115s	pcount = 0
+epoch = 93	loss = 4034.0107	mf_loss = 0.0902	l2_loss = 191106.0000	updated_lr = 0.0039	epoch_time = 1.1040s	pcount = 0
+epoch = 94	loss = 3972.0635	mf_loss = 0.0836	l2_loss = 190426.5000	updated_lr = 0.0039	epoch_time = 1.1152s	pcount = 0
+epoch = 95	loss = 3995.0088	mf_loss = 0.0843	l2_loss = 188819.0156	updated_lr = 0.0038	epoch_time = 1.0695s	pcount = 0
+epoch = 96	loss = 3944.6440	mf_loss = 0.0811	l2_loss = 189753.5781	updated_lr = 0.0038	epoch_time = 1.1040s	pcount = 0
+epoch = 97	loss = 3934.7576	mf_loss = 0.0850	l2_loss = 190404.1875	updated_lr = 0.0038	epoch_time = 1.1174s	pcount = 0
+epoch = 98	loss = 3879.3740	mf_loss = 0.0805	l2_loss = 189258.2812	updated_lr = 0.0037	epoch_time = 1.1117s	pcount = 0
+epoch = 99	loss = 4032.1113	mf_loss = 0.0850	l2_loss = 189596.5469	updated_lr = 0.0037	epoch_time = 1.1274s	pcount = 0
+epoch = 100	loss = 4064.8884	mf_loss = 0.0812	l2_loss = 190662.9219	updated_lr = 0.0037	epoch_time = 1.1058s	pcount = 0
+
+Evaluation before epoch 100 ......
+0it [00:00, ?it/s]220it [00:00, 2196.58it/s]448it [00:00, 2241.34it/s]673it [00:00, 2237.75it/s]899it [00:00, 2243.82it/s]1129it [00:00, 2259.61it/s]1355it [00:00, 2250.09it/s]1581it [00:00, 2228.78it/s]1804it [00:00, 2224.68it/s]2027it [00:00, 2221.05it/s]2257it [00:01, 2243.19it/s]2482it [00:01, 2237.50it/s]2706it [00:01, 2209.35it/s]2928it [00:01, 2179.60it/s]3150it [00:01, 2188.74it/s]3374it [00:01, 2201.16it/s]3609it [00:01, 2244.35it/s]3842it [00:01, 2269.53it/s]4072it [00:01, 2277.04it/s]4306it [00:01, 2289.91it/s]4538it [00:02, 2298.62it/s]4771it [00:02, 2306.25it/s]5002it [00:02, 2293.11it/s]5234it [00:02, 2300.98it/s]5471it [00:02, 2319.52it/s]5705it [00:02, 2324.30it/s]5943it [00:02, 2340.21it/s]6178it [00:02, 2328.44it/s]6413it [00:02, 2334.13it/s]6649it [00:02, 2339.44it/s]6883it [00:03, 2337.13it/s]7123it [00:03, 2355.72it/s]7359it [00:03, 2352.54it/s]7595it [00:03, 2306.07it/s]7835it [00:03, 2331.51it/s]8075it [00:03, 2349.26it/s]8311it [00:03, 2350.06it/s]8551it [00:03, 2362.11it/s]8788it [00:03, 2361.58it/s]9025it [00:03, 2356.22it/s]9265it [00:04, 2366.77it/s]9509it [00:04, 2385.22it/s]9750it [00:04, 2392.28it/s]9991it [00:04, 2395.96it/s]10231it [00:04, 2389.15it/s]10471it [00:04, 2389.84it/s]10716it [00:04, 2406.11it/s]10961it [00:04, 2417.80it/s]11203it [00:04, 2414.88it/s]11445it [00:04, 2406.35it/s]11686it [00:05, 2400.88it/s]11929it [00:05, 2407.53it/s]12172it [00:05, 2412.99it/s]12418it [00:05, 2426.20it/s]12668it [00:05, 2446.76it/s]12917it [00:05, 2457.77it/s]13168it [00:05, 2470.81it/s]13416it [00:05, 2471.28it/s]13667it [00:05, 2480.20it/s]13916it [00:05, 2464.85it/s]14169it [00:06, 2482.42it/s]14420it [00:06, 2490.30it/s]14671it [00:06, 2493.22it/s]14927it [00:06, 2510.62it/s]15182it [00:06, 2521.29it/s]15435it [00:06, 2513.10it/s]15690it [00:06, 2521.28it/s]15946it [00:06, 2531.10it/s]16203it [00:06, 2540.66it/s]16462it [00:06, 2552.93it/s]16718it [00:07, 2552.88it/s]16977it [00:07, 2561.36it/s]17234it [00:07, 2544.69it/s]17491it [00:07, 2550.35it/s]17748it [00:07, 2555.33it/s]18007it [00:07, 2562.79it/s]18272it [00:07, 2588.82it/s]18534it [00:07, 2597.79it/s]18804it [00:07, 2626.72it/s]19067it [00:07, 2624.17it/s]19331it [00:08, 2626.78it/s]19445it [00:08, 2399.81it/s]
+valid_results_dict =  {'precision@10': 0.0076958086911800925, 'precision@20': 0.006214708151195495, 'recall@10': 0.06450047141510243, 'recall@20': 0.09965187525254382, 'ndcg@10': 0.03521318709347129, 'ndcg@20': 0.044176707156567754}
+old early_stop_test_results_dict =  {'precision@10': 0.008215222422216317, 'precision@20': 0.006613268192337154, 'recall@10': 0.06639366222189572, 'recall@20': 0.10266017705616574, 'ndcg@10': 0.03642234167236055, 'ndcg@20': 0.045724853143343014}
+epoch = 101	loss = 3827.2825	mf_loss = 0.0776	l2_loss = 190069.3906	updated_lr = 0.0036	epoch_time = 1.1194s	pcount = 20
+epoch = 102	loss = 4054.9160	mf_loss = 0.0855	l2_loss = 189621.0000	updated_lr = 0.0036	epoch_time = 1.0991s	pcount = 20
+epoch = 103	loss = 3778.0845	mf_loss = 0.0769	l2_loss = 190019.6250	updated_lr = 0.0036	epoch_time = 1.0828s	pcount = 20
+epoch = 104	loss = 3771.9553	mf_loss = 0.0800	l2_loss = 189605.9062	updated_lr = 0.0035	epoch_time = 1.0974s	pcount = 20
+epoch = 105	loss = 3716.5344	mf_loss = 0.0813	l2_loss = 190826.2344	updated_lr = 0.0035	epoch_time = 1.1005s	pcount = 20
+epoch = 106	loss = 3806.0696	mf_loss = 0.0787	l2_loss = 190722.2812	updated_lr = 0.0034	epoch_time = 1.0939s	pcount = 20
+epoch = 107	loss = 4006.1667	mf_loss = 0.0803	l2_loss = 190548.2188	updated_lr = 0.0034	epoch_time = 1.1252s	pcount = 20
+epoch = 108	loss = 3799.6340	mf_loss = 0.0767	l2_loss = 190413.0938	updated_lr = 0.0034	epoch_time = 1.1097s	pcount = 20
+epoch = 109	loss = 3912.0293	mf_loss = 0.0854	l2_loss = 191769.3438	updated_lr = 0.0033	epoch_time = 1.0978s	pcount = 20
+epoch = 110	loss = 3982.1321	mf_loss = 0.0844	l2_loss = 189589.5312	updated_lr = 0.0033	epoch_time = 1.1106s	pcount = 20
+epoch = 111	loss = 3627.2317	mf_loss = 0.0682	l2_loss = 191712.1562	updated_lr = 0.0033	epoch_time = 1.0830s	pcount = 20
+epoch = 112	loss = 3709.1382	mf_loss = 0.0815	l2_loss = 191391.4062	updated_lr = 0.0032	epoch_time = 1.1212s	pcount = 20
+epoch = 113	loss = 3750.8269	mf_loss = 0.0821	l2_loss = 190510.4688	updated_lr = 0.0032	epoch_time = 1.1315s	pcount = 20
+epoch = 114	loss = 3729.5735	mf_loss = 0.0809	l2_loss = 190787.3750	updated_lr = 0.0032	epoch_time = 1.1214s	pcount = 20
+epoch = 115	loss = 3685.8906	mf_loss = 0.0720	l2_loss = 191755.4375	updated_lr = 0.0031	epoch_time = 1.1083s	pcount = 20
+epoch = 116	loss = 3793.6367	mf_loss = 0.0790	l2_loss = 190534.9062	updated_lr = 0.0031	epoch_time = 1.1178s	pcount = 20
+epoch = 117	loss = 3570.9153	mf_loss = 0.0710	l2_loss = 192212.6562	updated_lr = 0.0031	epoch_time = 1.0975s	pcount = 20
+epoch = 118	loss = 3747.5691	mf_loss = 0.0792	l2_loss = 190614.7500	updated_lr = 0.0031	epoch_time = 1.1264s	pcount = 20
+epoch = 119	loss = 3769.0886	mf_loss = 0.0804	l2_loss = 192666.6250	updated_lr = 0.0030	epoch_time = 1.1117s	pcount = 20
+epoch = 120	loss = 3747.6548	mf_loss = 0.0772	l2_loss = 191903.7344	updated_lr = 0.0030	epoch_time = 1.1114s	pcount = 20
+
+Evaluation before epoch 120 ......
+0it [00:00, ?it/s]222it [00:00, 2217.20it/s]449it [00:00, 2246.03it/s]674it [00:00, 2230.91it/s]900it [00:00, 2242.16it/s]1131it [00:00, 2265.48it/s]1358it [00:00, 2254.41it/s]1584it [00:00, 2238.09it/s]1808it [00:00, 2238.47it/s]2032it [00:00, 2229.45it/s]2263it [00:01, 2251.87it/s]2489it [00:01, 2234.99it/s]2713it [00:01, 2221.34it/s]2936it [00:01, 2197.27it/s]3162it [00:01, 2214.57it/s]3390it [00:01, 2230.71it/s]3626it [00:01, 2266.77it/s]3861it [00:01, 2291.25it/s]4095it [00:01, 2304.49it/s]4328it [00:01, 2310.62it/s]4561it [00:02, 2315.02it/s]4793it [00:02, 2309.12it/s]5024it [00:02, 2289.98it/s]5260it [00:02, 2310.57it/s]5496it [00:02, 2323.04it/s]5733it [00:02, 2336.43it/s]5976it [00:02, 2361.74it/s]6213it [00:02, 2331.63it/s]6450it [00:02, 2342.31it/s]6685it [00:02, 2340.32it/s]6920it [00:03, 1893.30it/s]7160it [00:03, 2022.52it/s]7392it [00:03, 2100.73it/s]7612it [00:03, 2122.37it/s]7853it [00:03, 2201.44it/s]8096it [00:03, 2265.76it/s]8334it [00:03, 2296.43it/s]8573it [00:03, 2323.75it/s]8814it [00:03, 2348.45it/s]9056it [00:04, 2368.97it/s]9301it [00:04, 2391.34it/s]9541it [00:04, 2383.26it/s]9781it [00:04, 2387.17it/s]10021it [00:04, 2381.77it/s]10264it [00:04, 2395.39it/s]10504it [00:04, 2394.15it/s]10744it [00:04, 2394.88it/s]10988it [00:04, 2405.12it/s]11234it [00:04, 2420.31it/s]11480it [00:05, 2429.21it/s]11723it [00:05, 2424.44it/s]11966it [00:05, 2419.66it/s]12209it [00:05, 2422.13it/s]12459it [00:05, 2445.13it/s]12707it [00:05, 2454.68it/s]12954it [00:05, 2457.94it/s]13202it [00:05, 2464.47it/s]13449it [00:05, 2465.75it/s]13699it [00:05, 2475.81it/s]13947it [00:06, 2470.19it/s]14200it [00:06, 2487.01it/s]14451it [00:06, 2491.59it/s]14701it [00:06, 2480.53it/s]14954it [00:06, 2494.13it/s]15206it [00:06, 2501.31it/s]15457it [00:06, 2496.75it/s]15710it [00:06, 2506.57it/s]15964it [00:06, 2514.69it/s]16220it [00:06, 2527.12it/s]16478it [00:07, 2539.24it/s]16732it [00:07, 2536.99it/s]16993it [00:07, 2556.01it/s]17249it [00:07, 2547.46it/s]17509it [00:07, 2562.68it/s]17769it [00:07, 2571.80it/s]18027it [00:07, 2568.11it/s]18292it [00:07, 2589.70it/s]18556it [00:07, 2601.93it/s]18822it [00:07, 2617.58it/s]19084it [00:08, 2617.68it/s]19346it [00:08, 2613.48it/s]19445it [00:08, 2380.53it/s]
+valid_results_dict =  {'precision@10': 0.007778092054512564, 'precision@20': 0.006284134739007268, 'recall@10': 0.06528473472186509, 'recall@20': 0.10088998273518716, 'ndcg@10': 0.03553955732920671, 'ndcg@20': 0.04460139975722848}
+0it [00:00, ?it/s]224it [00:00, 2233.60it/s]451it [00:00, 2253.38it/s]677it [00:00, 2239.72it/s]903it [00:00, 2244.65it/s]1135it [00:00, 2271.29it/s]1363it [00:00, 2261.51it/s]1590it [00:00, 2247.19it/s]1815it [00:00, 2248.01it/s]2040it [00:00, 2245.44it/s]2271it [00:01, 2264.60it/s]2498it [00:01, 2250.09it/s]2724it [00:01, 2216.93it/s]2946it [00:01, 2201.95it/s]3173it [00:01, 2221.94it/s]3399it [00:01, 2232.13it/s]3636it [00:01, 2272.70it/s]3870it [00:01, 2290.26it/s]4104it [00:01, 2302.52it/s]4335it [00:01, 2304.45it/s]4571it [00:02, 2319.57it/s]4803it [00:02, 2316.23it/s]5035it [00:02, 2307.42it/s]5271it [00:02, 2320.68it/s]5505it [00:02, 2325.54it/s]5739it [00:02, 2329.22it/s]5981it [00:02, 2355.05it/s]6217it [00:02, 2335.05it/s]6458it [00:02, 2354.82it/s]6694it [00:02, 2342.19it/s]6931it [00:03, 2348.80it/s]7172it [00:03, 2365.80it/s]7409it [00:03, 2345.78it/s]7644it [00:03, 2304.58it/s]7882it [00:03, 2325.97it/s]8119it [00:03, 2338.19it/s]8355it [00:03, 2338.89it/s]8595it [00:03, 2354.82it/s]8836it [00:03, 2370.82it/s]9080it [00:03, 2389.46it/s]9324it [00:04, 2404.06it/s]9565it [00:04, 2392.04it/s]9809it [00:04, 2406.07it/s]10050it [00:04, 2401.58it/s]10294it [00:04, 2412.79it/s]10536it [00:04, 2408.73it/s]10777it [00:04, 2384.93it/s]11016it [00:04, 2378.28it/s]11261it [00:04, 2399.33it/s]11505it [00:04, 2411.05it/s]11752it [00:05, 2426.74it/s]11995it [00:05, 2408.35it/s]12237it [00:05, 2410.34it/s]12482it [00:05, 2421.13it/s]12731it [00:05, 2439.60it/s]12977it [00:05, 2445.66it/s]13226it [00:05, 2456.33it/s]13474it [00:05, 2461.92it/s]13723it [00:05, 2468.35it/s]13970it [00:05, 2460.85it/s]14224it [00:06, 2483.82it/s]14474it [00:06, 2486.64it/s]14724it [00:06, 2489.59it/s]14977it [00:06, 2501.24it/s]15229it [00:06, 2505.96it/s]15480it [00:06, 2491.51it/s]15733it [00:06, 2501.13it/s]15990it [00:06, 2519.52it/s]16246it [00:06, 2529.40it/s]16502it [00:06, 2535.68it/s]16756it [00:07, 2528.22it/s]17009it [00:07, 2523.02it/s]17262it [00:07, 2523.26it/s]17521it [00:07, 2541.84it/s]17782it [00:07, 2561.76it/s]18042it [00:07, 2571.14it/s]18303it [00:07, 2580.29it/s]18566it [00:07, 2593.43it/s]18831it [00:07, 2609.85it/s]19092it [00:07, 2598.46it/s]19355it [00:08, 2607.56it/s]19445it [00:08, 2401.55it/s]
+test_results_dict =  {'precision@10': 0.008369503728464702, 'precision@20': 0.006608125482128875, 'recall@10': 0.06794296489488058, 'recall@20': 0.10272411586014055, 'ndcg@10': 0.03716150177424852, 'ndcg@20': 0.046096900211790734}
+updated early_stop_test_results_dict =  {'precision@10': 0.008369503728464702, 'precision@20': 0.006608125482128875, 'recall@10': 0.06794296489488058, 'recall@20': 0.10272411586014055, 'ndcg@10': 0.03716150177424852, 'ndcg@20': 0.046096900211790734}
+epoch = 121	loss = 3498.3303	mf_loss = 0.0714	l2_loss = 192519.0625	updated_lr = 0.0030	epoch_time = 1.1115s	pcount = 0
+epoch = 122	loss = 3811.0825	mf_loss = 0.0762	l2_loss = 191738.8750	updated_lr = 0.0029	epoch_time = 1.1083s	pcount = 0
+epoch = 123	loss = 3657.2917	mf_loss = 0.0767	l2_loss = 192169.7188	updated_lr = 0.0029	epoch_time = 1.1081s	pcount = 0
+epoch = 124	loss = 3576.3079	mf_loss = 0.0684	l2_loss = 191788.5781	updated_lr = 0.0029	epoch_time = 1.1435s	pcount = 0
+epoch = 125	loss = 3592.2415	mf_loss = 0.0699	l2_loss = 191783.1562	updated_lr = 0.0028	epoch_time = 1.0951s	pcount = 0
+epoch = 126	loss = 3555.6309	mf_loss = 0.0691	l2_loss = 193098.0625	updated_lr = 0.0028	epoch_time = 1.1091s	pcount = 0
+epoch = 127	loss = 3656.8523	mf_loss = 0.0783	l2_loss = 193290.1562	updated_lr = 0.0028	epoch_time = 1.1012s	pcount = 0
+epoch = 128	loss = 3819.5923	mf_loss = 0.0807	l2_loss = 192773.3125	updated_lr = 0.0028	epoch_time = 1.1174s	pcount = 0
+epoch = 129	loss = 3689.0857	mf_loss = 0.0736	l2_loss = 193567.4688	updated_lr = 0.0027	epoch_time = 1.0881s	pcount = 0
+epoch = 130	loss = 3567.0894	mf_loss = 0.0668	l2_loss = 192266.9688	updated_lr = 0.0027	epoch_time = 1.1131s	pcount = 0
+epoch = 131	loss = 3599.2083	mf_loss = 0.0733	l2_loss = 191957.3125	updated_lr = 0.0027	epoch_time = 1.1151s	pcount = 0
+epoch = 132	loss = 3699.4731	mf_loss = 0.0782	l2_loss = 192338.6562	updated_lr = 0.0027	epoch_time = 1.1254s	pcount = 0
+epoch = 133	loss = 3544.0325	mf_loss = 0.0703	l2_loss = 192412.6250	updated_lr = 0.0026	epoch_time = 1.0774s	pcount = 0
+epoch = 134	loss = 3734.6641	mf_loss = 0.0792	l2_loss = 191614.5938	updated_lr = 0.0026	epoch_time = 1.1353s	pcount = 0
+epoch = 135	loss = 3642.0703	mf_loss = 0.0765	l2_loss = 191900.2188	updated_lr = 0.0026	epoch_time = 1.1203s	pcount = 0
+epoch = 136	loss = 3375.3604	mf_loss = 0.0684	l2_loss = 193219.2656	updated_lr = 0.0025	epoch_time = 1.0980s	pcount = 0
+epoch = 137	loss = 3576.6025	mf_loss = 0.0671	l2_loss = 193065.3281	updated_lr = 0.0025	epoch_time = 1.1018s	pcount = 0
+epoch = 138	loss = 3422.4041	mf_loss = 0.0640	l2_loss = 193766.3125	updated_lr = 0.0025	epoch_time = 1.1091s	pcount = 0
+epoch = 139	loss = 3661.1238	mf_loss = 0.0754	l2_loss = 192907.5938	updated_lr = 0.0025	epoch_time = 1.0929s	pcount = 0
+epoch = 140	loss = 3444.6050	mf_loss = 0.0703	l2_loss = 193549.5000	updated_lr = 0.0024	epoch_time = 1.1013s	pcount = 0
+
+Evaluation before epoch 140 ......
+0it [00:00, ?it/s]223it [00:00, 2226.89it/s]446it [00:00, 2129.26it/s]672it [00:00, 2185.46it/s]899it [00:00, 2217.48it/s]1131it [00:00, 2254.01it/s]1357it [00:00, 2253.93it/s]1583it [00:00, 2241.31it/s]1808it [00:00, 2243.93it/s]2033it [00:00, 2238.19it/s]2264it [00:01, 2259.89it/s]2491it [00:01, 2246.73it/s]2716it [00:01, 2220.49it/s]2939it [00:01, 2204.97it/s]3165it [00:01, 2219.77it/s]3391it [00:01, 2229.89it/s]3627it [00:01, 2267.51it/s]3861it [00:01, 2286.58it/s]4094it [00:01, 2298.89it/s]4327it [00:01, 2305.72it/s]4558it [00:02, 2303.87it/s]4789it [00:02, 2287.59it/s]5018it [00:02, 2283.95it/s]5254it [00:02, 2303.56it/s]5488it [00:02, 2313.00it/s]5725it [00:02, 2327.02it/s]5963it [00:02, 2340.35it/s]6198it [00:02, 2326.88it/s]6436it [00:02, 2342.24it/s]6671it [00:02, 2336.29it/s]6906it [00:03, 2338.84it/s]7146it [00:03, 2355.74it/s]7382it [00:03, 2348.13it/s]7617it [00:03, 2294.05it/s]7856it [00:03, 2320.80it/s]8095it [00:03, 2340.55it/s]8332it [00:03, 2348.10it/s]8571it [00:03, 2359.62it/s]8811it [00:03, 2368.86it/s]9051it [00:03, 2377.52it/s]9292it [00:04, 2386.69it/s]9531it [00:04, 2387.34it/s]9773it [00:04, 2395.01it/s]10013it [00:04, 2390.76it/s]10256it [00:04, 2400.44it/s]10498it [00:04, 2404.93it/s]10741it [00:04, 2412.39it/s]10987it [00:04, 2426.16it/s]11231it [00:04, 2428.56it/s]11477it [00:04, 2435.23it/s]11721it [00:05, 2427.77it/s]11964it [00:05, 2417.33it/s]12206it [00:05, 2409.34it/s]12453it [00:05, 2427.28it/s]12704it [00:05, 2451.01it/s]12951it [00:05, 2452.60it/s]13201it [00:05, 2464.29it/s]13449it [00:05, 2467.22it/s]13696it [00:05, 2462.73it/s]13943it [00:05, 2444.41it/s]14195it [00:06, 2464.34it/s]14448it [00:06, 2482.74it/s]14699it [00:06, 2488.66it/s]14952it [00:06, 2500.85it/s]15206it [00:06, 2511.05it/s]15458it [00:06, 2510.16it/s]15710it [00:06, 2506.28it/s]15966it [00:06, 2521.51it/s]16221it [00:06, 2529.36it/s]16478it [00:06, 2540.00it/s]16733it [00:07, 2538.95it/s]16994it [00:07, 2559.66it/s]17250it [00:07, 2550.37it/s]17511it [00:07, 2566.08it/s]17773it [00:07, 2581.58it/s]18032it [00:07, 2583.65it/s]18297it [00:07, 2602.47it/s]18560it [00:07, 2608.54it/s]18826it [00:07, 2623.77it/s]19090it [00:07, 2626.57it/s]19353it [00:08, 2616.20it/s]19445it [00:08, 2401.33it/s]
+valid_results_dict =  {'precision@10': 0.0077009514013883715, 'precision@20': 0.006222422216507914, 'recall@10': 0.06462732493357333, 'recall@20': 0.09976115784446976, 'ndcg@10': 0.03527345741827022, 'ndcg@20': 0.04426726290075616}
+old early_stop_test_results_dict =  {'precision@10': 0.008369503728464702, 'precision@20': 0.006608125482128875, 'recall@10': 0.06794296489488058, 'recall@20': 0.10272411586014055, 'ndcg@10': 0.03716150177424852, 'ndcg@20': 0.046096900211790734}
+epoch = 141	loss = 3526.5364	mf_loss = 0.0751	l2_loss = 192201.9688	updated_lr = 0.0024	epoch_time = 1.0966s	pcount = 20
+epoch = 142	loss = 3428.4141	mf_loss = 0.0708	l2_loss = 194394.9062	updated_lr = 0.0024	epoch_time = 1.1134s	pcount = 20
+epoch = 143	loss = 3416.8037	mf_loss = 0.0656	l2_loss = 194070.6250	updated_lr = 0.0024	epoch_time = 1.1105s	pcount = 20
+epoch = 144	loss = 3485.2830	mf_loss = 0.0713	l2_loss = 193807.5000	updated_lr = 0.0024	epoch_time = 1.0669s	pcount = 20
+epoch = 145	loss = 3375.1580	mf_loss = 0.0673	l2_loss = 193120.9531	updated_lr = 0.0023	epoch_time = 1.0919s	pcount = 20
+epoch = 146	loss = 3471.9590	mf_loss = 0.0729	l2_loss = 194698.4688	updated_lr = 0.0023	epoch_time = 1.1134s	pcount = 20
+epoch = 147	loss = 3537.3679	mf_loss = 0.0687	l2_loss = 193076.1875	updated_lr = 0.0023	epoch_time = 1.1040s	pcount = 20
+epoch = 148	loss = 3336.6819	mf_loss = 0.0697	l2_loss = 193498.8438	updated_lr = 0.0023	epoch_time = 1.1192s	pcount = 20
+epoch = 149	loss = 3474.8645	mf_loss = 0.0770	l2_loss = 193641.3438	updated_lr = 0.0022	epoch_time = 1.1160s	pcount = 20
+epoch = 150	loss = 3359.5996	mf_loss = 0.0688	l2_loss = 194722.3594	updated_lr = 0.0022	epoch_time = 1.0801s	pcount = 20
+epoch = 151	loss = 3461.9617	mf_loss = 0.0728	l2_loss = 194126.4688	updated_lr = 0.0022	epoch_time = 1.1165s	pcount = 20
+epoch = 152	loss = 3477.9429	mf_loss = 0.0698	l2_loss = 194551.3281	updated_lr = 0.0022	epoch_time = 1.1313s	pcount = 20
+epoch = 153	loss = 3493.4036	mf_loss = 0.0652	l2_loss = 194361.3438	updated_lr = 0.0021	epoch_time = 1.1266s	pcount = 20
+epoch = 154	loss = 3416.7029	mf_loss = 0.0662	l2_loss = 193856.5312	updated_lr = 0.0021	epoch_time = 1.1151s	pcount = 20
+epoch = 155	loss = 3469.1162	mf_loss = 0.0718	l2_loss = 194483.6250	updated_lr = 0.0021	epoch_time = 1.1045s	pcount = 20
+epoch = 156	loss = 3622.0139	mf_loss = 0.0739	l2_loss = 193492.8281	updated_lr = 0.0021	epoch_time = 1.1299s	pcount = 20
+epoch = 157	loss = 3499.8997	mf_loss = 0.0705	l2_loss = 194240.1406	updated_lr = 0.0021	epoch_time = 1.1235s	pcount = 20
+epoch = 158	loss = 3538.7397	mf_loss = 0.0746	l2_loss = 194523.5625	updated_lr = 0.0020	epoch_time = 1.1019s	pcount = 20
+epoch = 159	loss = 3502.1274	mf_loss = 0.0671	l2_loss = 193423.8750	updated_lr = 0.0020	epoch_time = 1.1071s	pcount = 20
+epoch = 160	loss = 3296.4116	mf_loss = 0.0691	l2_loss = 194811.5312	updated_lr = 0.0020	epoch_time = 1.1436s	pcount = 20
+
+Evaluation before epoch 160 ......
+0it [00:00, ?it/s]223it [00:00, 2228.09it/s]451it [00:00, 2257.55it/s]677it [00:00, 2254.73it/s]903it [00:00, 2246.83it/s]1136it [00:00, 2273.80it/s]1364it [00:00, 2265.51it/s]1591it [00:00, 2247.24it/s]1816it [00:00, 2236.99it/s]2040it [00:00, 2232.74it/s]2273it [00:01, 2260.37it/s]2500it [00:01, 2254.18it/s]2726it [00:01, 2220.35it/s]2949it [00:01, 2201.26it/s]3176it [00:01, 2221.36it/s]3403it [00:01, 2233.52it/s]3639it [00:01, 2270.71it/s]3873it [00:01, 2291.33it/s]4108it [00:01, 2307.48it/s]4342it [00:01, 2312.96it/s]4581it [00:02, 2332.49it/s]4815it [00:02, 2323.36it/s]5048it [00:02, 2292.54it/s]5278it [00:02, 2286.08it/s]5507it [00:02, 2282.97it/s]5739it [00:02, 2289.60it/s]5976it [00:02, 2311.44it/s]6208it [00:02, 2304.16it/s]6447it [00:02, 2327.58it/s]6682it [00:02, 2333.12it/s]6917it [00:03, 2334.49it/s]7158it [00:03, 2355.41it/s]7394it [00:03, 2351.01it/s]7630it [00:03, 2303.56it/s]7867it [00:03, 2322.69it/s]8108it [00:03, 2348.09it/s]8346it [00:03, 2354.01it/s]8584it [00:03, 2360.90it/s]8821it [00:03, 2363.18it/s]9061it [00:03, 2373.81it/s]9308it [00:04, 2399.97it/s]9549it [00:04, 2401.74it/s]9794it [00:04, 2414.13it/s]10036it [00:04, 2409.73it/s]10282it [00:04, 2421.28it/s]10525it [00:04, 2417.82it/s]10770it [00:04, 2426.62it/s]11013it [00:04, 2414.37it/s]11259it [00:04, 2426.81it/s]11505it [00:04, 2436.35it/s]11753it [00:05, 2447.68it/s]11998it [00:05, 2444.37it/s]12243it [00:05, 2440.72it/s]12490it [00:05, 2448.91it/s]12741it [00:05, 2465.21it/s]12988it [00:05, 2457.03it/s]13236it [00:05, 2463.54it/s]13489it [00:05, 2483.16it/s]13739it [00:05, 2486.27it/s]13988it [00:05, 2485.58it/s]14243it [00:06, 2503.84it/s]14497it [00:06, 2511.38it/s]14751it [00:06, 2518.27it/s]15006it [00:06, 2525.37it/s]15262it [00:06, 2535.27it/s]15516it [00:06, 2530.36it/s]15770it [00:06, 2527.91it/s]16030it [00:06, 2549.04it/s]16287it [00:06, 2552.80it/s]16543it [00:06, 2546.30it/s]16798it [00:07, 2542.72it/s]17055it [00:07, 2550.16it/s]17311it [00:07, 2552.36it/s]17571it [00:07, 2565.68it/s]17828it [00:07, 2559.03it/s]18084it [00:07, 2547.51it/s]18345it [00:07, 2564.09it/s]18610it [00:07, 2588.45it/s]18873it [00:07, 2600.47it/s]19134it [00:07, 2600.06it/s]19395it [00:08, 2595.77it/s]19445it [00:08, 2406.41it/s]
+valid_results_dict =  {'precision@10': 0.007634096168680739, 'precision@20': 0.006214708151195495, 'recall@10': 0.06374406445530129, 'recall@20': 0.09980401376287208, 'ndcg@10': 0.03522784469882998, 'ndcg@20': 0.044396009948880516}
+old early_stop_test_results_dict =  {'precision@10': 0.008369503728464702, 'precision@20': 0.006608125482128875, 'recall@10': 0.06794296489488058, 'recall@20': 0.10272411586014055, 'ndcg@10': 0.03716150177424852, 'ndcg@20': 0.046096900211790734}
+epoch = 161	loss = 3409.7339	mf_loss = 0.0725	l2_loss = 194391.1875	updated_lr = 0.0020	epoch_time = 1.0927s	pcount = 40
+epoch = 162	loss = 3484.9985	mf_loss = 0.0732	l2_loss = 196002.7812	updated_lr = 0.0020	epoch_time = 1.0815s	pcount = 40
+epoch = 163	loss = 3268.0088	mf_loss = 0.0642	l2_loss = 195243.8750	updated_lr = 0.0019	epoch_time = 1.1099s	pcount = 40
+epoch = 164	loss = 3312.6956	mf_loss = 0.0670	l2_loss = 195700.2031	updated_lr = 0.0019	epoch_time = 1.1065s	pcount = 40
+epoch = 165	loss = 3361.9482	mf_loss = 0.0652	l2_loss = 195624.5625	updated_lr = 0.0019	epoch_time = 1.1318s	pcount = 40
+epoch = 166	loss = 3501.2500	mf_loss = 0.0705	l2_loss = 195394.6250	updated_lr = 0.0019	epoch_time = 1.1047s	pcount = 40
+epoch = 167	loss = 3311.0056	mf_loss = 0.0649	l2_loss = 196302.0312	updated_lr = 0.0019	epoch_time = 1.1047s	pcount = 40
+epoch = 168	loss = 3437.6304	mf_loss = 0.0722	l2_loss = 195558.5312	updated_lr = 0.0018	epoch_time = 1.1002s	pcount = 40
+epoch = 169	loss = 3461.9241	mf_loss = 0.0663	l2_loss = 194488.7812	updated_lr = 0.0018	epoch_time = 1.1075s	pcount = 40
+epoch = 170	loss = 3196.5508	mf_loss = 0.0664	l2_loss = 195995.5000	updated_lr = 0.0018	epoch_time = 1.1227s	pcount = 40
+epoch = 171	loss = 3340.5161	mf_loss = 0.0660	l2_loss = 194782.2812	updated_lr = 0.0018	epoch_time = 1.1436s	pcount = 40
+epoch = 172	loss = 3323.4045	mf_loss = 0.0634	l2_loss = 195582.4375	updated_lr = 0.0018	epoch_time = 1.0925s	pcount = 40
+epoch = 173	loss = 3329.2805	mf_loss = 0.0624	l2_loss = 196500.8594	updated_lr = 0.0018	epoch_time = 1.1088s	pcount = 40
+epoch = 174	loss = 3323.2952	mf_loss = 0.0652	l2_loss = 195453.1250	updated_lr = 0.0017	epoch_time = 1.0986s	pcount = 40
+epoch = 175	loss = 3277.6177	mf_loss = 0.0650	l2_loss = 195302.6875	updated_lr = 0.0017	epoch_time = 1.1085s	pcount = 40
+epoch = 176	loss = 3327.2483	mf_loss = 0.0636	l2_loss = 195994.0000	updated_lr = 0.0017	epoch_time = 1.1032s	pcount = 40
+epoch = 177	loss = 3286.7207	mf_loss = 0.0658	l2_loss = 195074.9062	updated_lr = 0.0017	epoch_time = 1.1542s	pcount = 40
+epoch = 178	loss = 3310.9695	mf_loss = 0.0688	l2_loss = 196130.1250	updated_lr = 0.0017	epoch_time = 1.1113s	pcount = 40
+epoch = 179	loss = 3359.8342	mf_loss = 0.0690	l2_loss = 196406.4375	updated_lr = 0.0017	epoch_time = 1.1279s	pcount = 40
+epoch = 180	loss = 3261.4980	mf_loss = 0.0623	l2_loss = 196430.2812	updated_lr = 0.0016	epoch_time = 1.1127s	pcount = 40
+
+Evaluation before epoch 180 ......
+0it [00:00, ?it/s]220it [00:00, 2177.12it/s]442it [00:00, 2199.34it/s]664it [00:00, 2205.45it/s]887it [00:00, 2213.25it/s]1115it [00:00, 2235.15it/s]1339it [00:00, 2211.77it/s]1561it [00:00, 2206.13it/s]1782it [00:00, 2188.82it/s]2001it [00:00, 2175.99it/s]2228it [00:01, 2204.46it/s]2449it [00:01, 2190.00it/s]2669it [00:01, 2179.00it/s]2887it [00:01, 2141.65it/s]3108it [00:01, 2160.07it/s]3330it [00:01, 2176.14it/s]3557it [00:01, 2201.76it/s]3789it [00:01, 2235.62it/s]4013it [00:01, 2233.99it/s]4238it [00:01, 2237.53it/s]4468it [00:02, 2255.97it/s]4698it [00:02, 2266.57it/s]4925it [00:02, 2257.33it/s]5151it [00:02, 2255.93it/s]5383it [00:02, 2274.14it/s]5611it [00:02, 2272.53it/s]5839it [00:02, 2256.56it/s]6065it [00:02, 2248.07it/s]6294it [00:02, 2260.06it/s]6536it [00:02, 2305.50it/s]6767it [00:03, 2305.96it/s]7000it [00:03, 2310.04it/s]7239it [00:03, 2330.11it/s]7473it [00:03, 2311.52it/s]7705it [00:03, 2293.87it/s]7940it [00:03, 2310.05it/s]8182it [00:03, 2340.28it/s]8421it [00:03, 2353.28it/s]8661it [00:03, 2364.17it/s]8904it [00:03, 2383.03it/s]9143it [00:04, 2383.47it/s]9385it [00:04, 2391.05it/s]9625it [00:04, 2387.77it/s]9864it [00:04, 2387.66it/s]10105it [00:04, 2392.81it/s]10346it [00:04, 2396.29it/s]10592it [00:04, 2412.50it/s]10838it [00:04, 2424.68it/s]11081it [00:04, 2424.06it/s]11331it [00:04, 2444.52it/s]11577it [00:05, 2447.24it/s]11822it [00:05, 2440.53it/s]12067it [00:05, 2438.73it/s]12313it [00:05, 2442.78it/s]12565it [00:05, 2464.88it/s]12812it [00:05, 2462.08it/s]13059it [00:05, 2456.45it/s]13308it [00:05, 2465.15it/s]13560it [00:05, 2480.42it/s]13809it [00:05, 2482.31it/s]14061it [00:06, 2491.07it/s]14312it [00:06, 2496.17it/s]14567it [00:06, 2510.90it/s]14823it [00:06, 2525.10it/s]15080it [00:06, 2538.29it/s]15335it [00:06, 2540.23it/s]15590it [00:06, 2541.48it/s]15845it [00:06, 2540.62it/s]16106it [00:06, 2561.22it/s]16364it [00:06, 2564.85it/s]16621it [00:07, 2546.87it/s]16876it [00:07, 2541.62it/s]17131it [00:07, 2543.61it/s]17388it [00:07, 2550.97it/s]17651it [00:07, 2572.00it/s]17909it [00:07, 2568.83it/s]18174it [00:07, 2591.75it/s]18437it [00:07, 2601.64it/s]18703it [00:07, 2616.64it/s]18968it [00:07, 2623.64it/s]19233it [00:08, 2630.34it/s]19445it [00:08, 2389.32it/s]
+valid_results_dict =  {'precision@10': 0.007767806634096004, 'precision@20': 0.006248135767549312, 'recall@10': 0.06495474415016714, 'recall@20': 0.10025400090609657, 'ndcg@10': 0.035615925958761036, 'ndcg@20': 0.04456450050244098}
+old early_stop_test_results_dict =  {'precision@10': 0.008369503728464702, 'precision@20': 0.006608125482128875, 'recall@10': 0.06794296489488058, 'recall@20': 0.10272411586014055, 'ndcg@10': 0.03716150177424852, 'ndcg@20': 0.046096900211790734}
+epoch = 181	loss = 3328.2087	mf_loss = 0.0666	l2_loss = 195793.9375	updated_lr = 0.0016	epoch_time = 1.1491s	pcount = 60
+epoch = 182	loss = 3185.2878	mf_loss = 0.0645	l2_loss = 195649.3125	updated_lr = 0.0016	epoch_time = 1.1029s	pcount = 60
+epoch = 183	loss = 3132.3562	mf_loss = 0.0609	l2_loss = 196182.0312	updated_lr = 0.0016	epoch_time = 1.1246s	pcount = 60
+epoch = 184	loss = 3318.8621	mf_loss = 0.0623	l2_loss = 196627.4375	updated_lr = 0.0016	epoch_time = 1.1133s	pcount = 60
+epoch = 185	loss = 3261.1006	mf_loss = 0.0637	l2_loss = 195398.0312	updated_lr = 0.0016	epoch_time = 1.0774s	pcount = 60
+epoch = 186	loss = 3302.2529	mf_loss = 0.0667	l2_loss = 195015.6562	updated_lr = 0.0015	epoch_time = 1.1343s	pcount = 60
+epoch = 187	loss = 3306.0610	mf_loss = 0.0717	l2_loss = 196266.8750	updated_lr = 0.0015	epoch_time = 1.0996s	pcount = 60
+epoch = 188	loss = 3304.1714	mf_loss = 0.0667	l2_loss = 195480.4219	updated_lr = 0.0015	epoch_time = 1.1336s	pcount = 60
+epoch = 189	loss = 3351.2495	mf_loss = 0.0739	l2_loss = 196714.6250	updated_lr = 0.0015	epoch_time = 1.1305s	pcount = 60
+epoch = 190	loss = 3264.7922	mf_loss = 0.0614	l2_loss = 195796.7969	updated_lr = 0.0015	epoch_time = 1.1127s	pcount = 60
+epoch = 191	loss = 3269.8059	mf_loss = 0.0668	l2_loss = 198050.1094	updated_lr = 0.0015	epoch_time = 1.1211s	pcount = 60
+epoch = 192	loss = 3253.9126	mf_loss = 0.0632	l2_loss = 195375.4844	updated_lr = 0.0015	epoch_time = 1.0796s	pcount = 60
+epoch = 193	loss = 3399.9709	mf_loss = 0.0704	l2_loss = 197844.6250	updated_lr = 0.0014	epoch_time = 1.1107s	pcount = 60
+epoch = 194	loss = 3290.4763	mf_loss = 0.0657	l2_loss = 197530.5156	updated_lr = 0.0014	epoch_time = 1.1410s	pcount = 60
+epoch = 195	loss = 3175.0801	mf_loss = 0.0608	l2_loss = 196660.7500	updated_lr = 0.0014	epoch_time = 1.0895s	pcount = 60
+epoch = 196	loss = 3129.9238	mf_loss = 0.0599	l2_loss = 195093.1250	updated_lr = 0.0014	epoch_time = 1.0850s	pcount = 60
+epoch = 197	loss = 3268.1384	mf_loss = 0.0623	l2_loss = 197068.5312	updated_lr = 0.0014	epoch_time = 1.0941s	pcount = 60
+epoch = 198	loss = 3311.7551	mf_loss = 0.0684	l2_loss = 196715.0000	updated_lr = 0.0014	epoch_time = 1.1368s	pcount = 60
+epoch = 199	loss = 3228.7219	mf_loss = 0.0661	l2_loss = 196612.7188	updated_lr = 0.0014	epoch_time = 1.1188s	pcount = 60
+epoch = 200	loss = 3357.4431	mf_loss = 0.0666	l2_loss = 196069.2969	updated_lr = 0.0013	epoch_time = 1.1136s	pcount = 60
+
+Evaluation before epoch 200 ......
+0it [00:00, ?it/s]222it [00:00, 2212.75it/s]450it [00:00, 2247.01it/s]675it [00:00, 2230.19it/s]902it [00:00, 2243.17it/s]1134it [00:00, 2266.88it/s]1361it [00:00, 2265.21it/s]1588it [00:00, 2245.74it/s]1813it [00:00, 2238.37it/s]2037it [00:00, 2236.11it/s]2268it [00:01, 2257.89it/s]2494it [00:01, 2248.20it/s]2719it [00:01, 2215.67it/s]2941it [00:01, 2204.69it/s]3167it [00:01, 2220.51it/s]3396it [00:01, 2239.89it/s]3633it [00:01, 2278.38it/s]3870it [00:01, 2304.85it/s]4108it [00:01, 2324.65it/s]4342it [00:01, 2328.95it/s]4575it [00:02, 2329.08it/s]4808it [00:02, 2314.25it/s]5040it [00:02, 2315.29it/s]5277it [00:02, 2331.56it/s]5515it [00:02, 2345.87it/s]5752it [00:02, 2352.61it/s]5992it [00:02, 2364.79it/s]6229it [00:02, 2339.00it/s]6471it [00:02, 2361.57it/s]6708it [00:02, 2346.42it/s]6945it [00:03, 2351.03it/s]7185it [00:03, 2365.09it/s]7422it [00:03, 2342.67it/s]7657it [00:03, 2321.16it/s]7896it [00:03, 2340.98it/s]8136it [00:03, 2358.15it/s]8373it [00:03, 2358.82it/s]8614it [00:03, 2372.34it/s]8855it [00:03, 2383.22it/s]9098it [00:03, 2395.92it/s]9344it [00:04, 2414.02it/s]9586it [00:04, 2410.54it/s]9828it [00:04, 2410.96it/s]10070it [00:04, 2399.17it/s]10312it [00:04, 2405.05it/s]10557it [00:04, 2416.37it/s]10804it [00:04, 2431.12it/s]11048it [00:04, 2430.84it/s]11296it [00:04, 2443.61it/s]11541it [00:04, 2442.77it/s]11787it [00:05, 2446.11it/s]12032it [00:05, 2429.26it/s]12279it [00:05, 2439.96it/s]12529it [00:05, 2455.44it/s]12780it [00:05, 2469.26it/s]13030it [00:05, 2476.58it/s]13279it [00:05, 2479.55it/s]13528it [00:05, 2482.23it/s]13777it [00:05, 2477.79it/s]14027it [00:05, 2480.92it/s]14281it [00:06, 2498.52it/s]14535it [00:06, 2508.04it/s]14790it [00:06, 2519.90it/s]15047it [00:06, 2530.63it/s]15302it [00:06, 2536.25it/s]15556it [00:06, 2533.65it/s]15810it [00:06, 2531.91it/s]16069it [00:06, 2547.97it/s]16332it [00:06, 2569.72it/s]16589it [00:07, 2049.60it/s]16843it [00:07, 2173.65it/s]17094it [00:07, 2259.90it/s]17350it [00:07, 2341.21it/s]17613it [00:07, 2422.07it/s]17873it [00:07, 2471.48it/s]18132it [00:07, 2503.70it/s]18392it [00:07, 2530.64it/s]18660it [00:07, 2572.15it/s]18928it [00:07, 2603.31it/s]19193it [00:08, 2616.31it/s]19445it [00:08, 2390.72it/s]
+valid_results_dict =  {'precision@10': 0.007675237850346974, 'precision@20': 0.006237850347132753, 'recall@10': 0.0643016199537156, 'recall@20': 0.10031614198777995, 'ndcg@10': 0.035191452610595225, 'ndcg@20': 0.044341562282340694}
+old early_stop_test_results_dict =  {'precision@10': 0.008369503728464702, 'precision@20': 0.006608125482128875, 'recall@10': 0.06794296489488058, 'recall@20': 0.10272411586014055, 'ndcg@10': 0.03716150177424852, 'ndcg@20': 0.046096900211790734}
+epoch = 201	loss = 3130.7393	mf_loss = 0.0618	l2_loss = 197096.0000	updated_lr = 0.0013	epoch_time = 1.0777s	pcount = 80
+epoch = 202	loss = 3268.9583	mf_loss = 0.0646	l2_loss = 195672.5312	updated_lr = 0.0013	epoch_time = 1.0952s	pcount = 80
+epoch = 203	loss = 3235.1262	mf_loss = 0.0687	l2_loss = 197137.3125	updated_lr = 0.0013	epoch_time = 1.0955s	pcount = 80
+epoch = 204	loss = 3150.4910	mf_loss = 0.0623	l2_loss = 197650.5469	updated_lr = 0.0013	epoch_time = 1.1024s	pcount = 80
+epoch = 205	loss = 3250.6475	mf_loss = 0.0681	l2_loss = 197268.0625	updated_lr = 0.0013	epoch_time = 1.1216s	pcount = 80
+epoch = 206	loss = 3133.6558	mf_loss = 0.0638	l2_loss = 197172.6562	updated_lr = 0.0013	epoch_time = 1.1133s	pcount = 80
+epoch = 207	loss = 3144.1274	mf_loss = 0.0624	l2_loss = 196559.9531	updated_lr = 0.0012	epoch_time = 1.1170s	pcount = 80
+epoch = 208	loss = 3347.6294	mf_loss = 0.0609	l2_loss = 197045.9531	updated_lr = 0.0012	epoch_time = 1.1183s	pcount = 80
+epoch = 209	loss = 3111.8745	mf_loss = 0.0596	l2_loss = 197526.9688	updated_lr = 0.0012	epoch_time = 1.0904s	pcount = 80
+epoch = 210	loss = 3232.3538	mf_loss = 0.0592	l2_loss = 196434.2188	updated_lr = 0.0012	epoch_time = 1.1190s	pcount = 80
+epoch = 211	loss = 3144.0034	mf_loss = 0.0596	l2_loss = 197297.8750	updated_lr = 0.0012	epoch_time = 1.1097s	pcount = 80
+epoch = 212	loss = 3067.7830	mf_loss = 0.0617	l2_loss = 197704.5000	updated_lr = 0.0012	epoch_time = 1.1108s	pcount = 80
+epoch = 213	loss = 3177.0735	mf_loss = 0.0642	l2_loss = 196234.2969	updated_lr = 0.0012	epoch_time = 1.0993s	pcount = 80
+epoch = 214	loss = 3306.4641	mf_loss = 0.0670	l2_loss = 197533.5312	updated_lr = 0.0012	epoch_time = 1.1314s	pcount = 80
+epoch = 215	loss = 3150.2646	mf_loss = 0.0610	l2_loss = 197112.5625	updated_lr = 0.0012	epoch_time = 1.1156s	pcount = 80
+epoch = 216	loss = 3298.7502	mf_loss = 0.0685	l2_loss = 196945.0000	updated_lr = 0.0011	epoch_time = 1.1179s	pcount = 80
+epoch = 217	loss = 3043.5959	mf_loss = 0.0605	l2_loss = 196893.8750	updated_lr = 0.0011	epoch_time = 1.1263s	pcount = 80
+epoch = 218	loss = 3149.1892	mf_loss = 0.0617	l2_loss = 196813.5000	updated_lr = 0.0011	epoch_time = 1.0947s	pcount = 80
+epoch = 219	loss = 3237.6106	mf_loss = 0.0638	l2_loss = 197247.1562	updated_lr = 0.0011	epoch_time = 1.1079s	pcount = 80
+epoch = 220	loss = 3214.1409	mf_loss = 0.0609	l2_loss = 197697.8750	updated_lr = 0.0011	epoch_time = 1.1130s	pcount = 80
+
+Evaluation before epoch 220 ......
+0it [00:00, ?it/s]221it [00:00, 2205.63it/s]450it [00:00, 2249.79it/s]677it [00:00, 2255.34it/s]904it [00:00, 2258.74it/s]1137it [00:00, 2281.46it/s]1366it [00:00, 2267.99it/s]1593it [00:00, 2238.72it/s]1817it [00:00, 2226.34it/s]2040it [00:00, 2224.86it/s]2273it [00:01, 2255.42it/s]2499it [00:01, 2239.91it/s]2724it [00:01, 2200.19it/s]2945it [00:01, 2184.09it/s]3166it [00:01, 2190.39it/s]3390it [00:01, 2203.84it/s]3620it [00:01, 2230.62it/s]3855it [00:01, 2265.16it/s]4090it [00:01, 2288.23it/s]4324it [00:01, 2301.40it/s]4561it [00:02, 2320.00it/s]4794it [00:02, 2317.09it/s]5026it [00:02, 2305.39it/s]5262it [00:02, 2321.02it/s]5498it [00:02, 2332.50it/s]5734it [00:02, 2340.48it/s]5974it [00:02, 2356.83it/s]6210it [00:02, 2323.46it/s]6448it [00:02, 2338.01it/s]6682it [00:02, 2320.42it/s]6915it [00:03, 2318.70it/s]7156it [00:03, 2344.84it/s]7391it [00:03, 2338.47it/s]7625it [00:03, 2294.02it/s]7865it [00:03, 2322.05it/s]8103it [00:03, 2338.35it/s]8338it [00:03, 2339.85it/s]8575it [00:03, 2347.96it/s]8815it [00:03, 2363.20it/s]9056it [00:03, 2376.82it/s]9303it [00:04, 2403.76it/s]9544it [00:04, 2399.55it/s]9787it [00:04, 2408.28it/s]10028it [00:04, 2406.87it/s]10270it [00:04, 2408.08it/s]10512it [00:04, 2409.91it/s]10756it [00:04, 2418.16it/s]11002it [00:04, 2429.77it/s]11248it [00:04, 2438.18it/s]11492it [00:04, 2429.27it/s]11737it [00:05, 2434.26it/s]11981it [00:05, 2427.30it/s]12224it [00:05, 2424.45it/s]12476it [00:05, 2452.91it/s]12727it [00:05, 2469.25it/s]12975it [00:05, 2471.91it/s]13223it [00:05, 2474.00it/s]13471it [00:05, 2456.99it/s]13717it [00:05, 2451.40it/s]13963it [00:05, 2435.22it/s]14214it [00:06, 2454.74it/s]14468it [00:06, 2478.17it/s]14718it [00:06, 2482.05it/s]14976it [00:06, 2510.53it/s]15233it [00:06, 2525.60it/s]15486it [00:06, 2514.40it/s]15738it [00:06, 2508.14it/s]15998it [00:06, 2535.03it/s]16252it [00:06, 2536.10it/s]16508it [00:06, 2542.70it/s]16764it [00:07, 2547.84it/s]17024it [00:07, 2561.35it/s]17281it [00:07, 2562.95it/s]17542it [00:07, 2574.71it/s]17805it [00:07, 2589.71it/s]18065it [00:07, 2592.59it/s]18331it [00:07, 2610.79it/s]18595it [00:07, 2616.94it/s]18857it [00:07, 2609.79it/s]19120it [00:07, 2614.64it/s]19382it [00:08, 2603.52it/s]19445it [00:08, 2403.46it/s]
+valid_results_dict =  {'precision@10': 0.007675237850346974, 'precision@20': 0.0061684237593209795, 'recall@10': 0.06430761978229192, 'recall@20': 0.09875575799875107, 'ndcg@10': 0.035333826426685075, 'ndcg@20': 0.0441049274358171}
+old early_stop_test_results_dict =  {'precision@10': 0.008369503728464702, 'precision@20': 0.006608125482128875, 'recall@10': 0.06794296489488058, 'recall@20': 0.10272411586014055, 'ndcg@10': 0.03716150177424852, 'ndcg@20': 0.046096900211790734}
+Early stopping at epoch 220 ......
+
+结果已保存到: qzsy/exp_cl0.5_mask0.5/GyCHCU5PqaiAXnJMCjBWKq.json
+✓ exp_cl0.5_mask0.5 完成
+
+【实验 2/3*3】exp_cl0.5_mask1.0
+  aux_cl_weight = 0.0005 (0.5x)
+  aux_mask_weight = 1.5 (1.0x)
+07 Mar 15:42    INFO ██Server: 	hubu-virtual-machine
+07 Mar 15:42    INFO ██Dir: 	/medias/data/202321116012525_ysh/MIG-GT
+
+07 Mar 15:42    INFO 
+gpu_id=0
+use_gpu=True
+seed=[999]
+data_path=./data/
+inter_splitting_label=x_label
+filter_out_cod_start_users=True
+is_multimodal_model=True
+checkpoint_dir=saved
+save_recommended_topk=True
+recommend_topk=recommend_topk/
+embedding_size=64
+epochs=1000
+stopping_step=20
+train_batch_size=2048
+learner=adam
+learning_rate=0.001
+learning_rate_scheduler=[1.0, 50]
+eval_step=1
+training_neg_sample_num=1
+use_neg_sampling=True
+use_full_sampling=False
+NEG_PREFIX=neg__
+USER_ID_FIELD=userID
+ITEM_ID_FIELD=itemID
+TIME_FIELD=timestamp
+field_separator=	
+metrics=['Recall', 'NDCG', 'Precision', 'MAP']
+topk=[5, 10, 20, 50]
+valid_metric=Recall@20
+eval_batch_size=4096
+use_raw_features=False
+max_txt_len=32
+max_img_size=256
+vocab_size=30522
+type_vocab_size=2
+hidden_size=4
+pad_token_id=0
+max_position_embeddings=512
+layer_norm_eps=1e-12
+hidden_dropout_prob=0.1
+end2end=False
+hyper_parameters=['dropout', 'reg_weight', 'seed']
+inter_file_name=baby.inter
+vision_feature_file=image_feat.npy
+text_feature_file=text_feat.npy
+user_graph_dict_file=user_graph_dict.npy
+feat_embed_dim=64
+weight_size=[64, 64]
+lambda_coeff=0.9
+reg_weight=[0.0, 1e-05, 0.0001, 0.001]
+n_mm_layers=1
+n_ui_layers=2
+knn_k=10
+mm_image_weight=0.1
+dropout=[0.8, 0.9]
+model=FREEDOM
+dataset=baby
+valid_metric_bigger=True
+
+
+07 Mar 15:42    INFO baby
+The number of users: 19445
+Average actions of users: 8.269066598097197
+The number of items: 7050
+Average actions of items: 22.807375886524824
+The number of inters: 160792
+The sparsity of the dataset: 99.8827082752043%
+07 Mar 15:42    INFO 
+====Training====
+baby
+The number of users: 19445
+Average actions of users: 6.096734379017742
+The number of items: 7047
+Average actions of items: 16.82290336313325
+The number of inters: 118551
+The sparsity of the dataset: 99.9134846831415%
+07 Mar 15:42    INFO 
+====Validation====
+baby
+The number of users: 19445
+Average actions of users: 1.0572897917202366
+The number of items: 5483
+Average actions of items: 3.749589640707642
+The number of inters: 20559
+The sparsity of the dataset: 99.98071694707788%
+07 Mar 15:42    INFO 
+====Testing====
+baby
+The number of users: 19445
+Average actions of users: 1.1150424273592183
+The number of items: 5549
+Average actions of items: 3.907370697422959
+The number of inters: 21682
+The sparsity of the dataset: 99.97990552482683%
+generate argument --lr with type <class 'float'>
+generate argument --lr_decay with type <class 'float'>
+generate argument --lr_decay_min with type <class 'float'>
+generate argument --l2_coef with type <class 'float'>
+generate argument --batch_size with type <class 'int'>
+generate argument --num_epochs with type <class 'int'>
+generate argument --num_negs with type <class 'int'>
+generate argument --patience with type <class 'int'>
+generate argument --validation_freq with type <class 'int'>
+generate argument --embedding_size with type <class 'int'>
+generate argument --feat_hidden_units with type <class 'int'>
+generate argument --k_e with type <class 'int'>
+generate argument --k_t with type <class 'int'>
+generate argument --k_v with type <class 'int'>
+generate argument --alpha with type <class 'float'>
+generate argument --beta with type <class 'float'>
+generate argument --input_feat_drop_rate with type <class 'float'>
+generate argument --feat_drop_rate with type <class 'float'>
+generate argument --user_x_drop_rate with type <class 'float'>
+generate argument --item_x_drop_rate with type <class 'float'>
+generate argument --edge_drop_rate with type <class 'float'>
+generate argument --z_drop_rate with type <class 'float'>
+generate argument --use_dual with type <function parse_bool at 0x7f7ac07c64c0>
+generate argument --use_rp with type <function parse_bool at 0x7f7ac07c64c0>
+generate argument --mask_rate with type <class 'float'>
+generate argument --bn with type <function parse_bool at 0x7f7ac07c64c0>
+generate argument --use_item_emb with type <function parse_bool at 0x7f7ac07c64c0>
+generate argument --num_clusters with type <class 'int'>
+generate argument --num_samples with type <class 'int'>
+generate argument --aux_align_weight with type <class 'float'>
+generate argument --aux_cl_weight with type <class 'float'>
+generate argument --aux_cl_temperature with type <class 'float'>
+generate argument --aux_mask_weight with type <class 'float'>
+generate argument --aux_mask_dropout with type <class 'float'>
+set config.aux_cl_weight based on args.aux_cl_weight: 0.001 => 0.0005
+set config.aux_mask_weight based on args.aux_mask_weight: 1.5 => 1.5
+MMMGDCFConfig(lr=0.01, lr_decay=0.99, lr_decay_min=0.0, l2_coef=1e-05, batch_size=8000, num_epochs=300, num_negs=1, patience=100, validation_freq=20, embedding_size=64, feat_hidden_units=512, k_e=4, k_t=2, k_v=1, alpha=0.1, beta=0.9, input_feat_drop_rate=0.3, feat_drop_rate=0.3, user_x_drop_rate=0.3, item_x_drop_rate=0.3, edge_drop_rate=0.2, z_drop_rate=0.2, use_dual=False, use_rp=True, mask_rate=0.0, bn=True, use_item_emb=False, num_clusters=5, num_samples=10, aux_align_weight=0.0, aux_cl_weight=0.0005, aux_cl_temperature=0.2, aux_mask_weight=1.5, aux_mask_dropout=0.5)
+set seed: 42 ...
+cannot load c_ndcg_score, use Python version instead
+epoch = 1	loss = 12446.4199	mf_loss = 0.3353	l2_loss = 78124.6875	updated_lr = 0.0099	epoch_time = 1.7474s	pcount = 0
+epoch = 2	loss = 10656.6631	mf_loss = 0.2748	l2_loss = 93980.7656	updated_lr = 0.0098	epoch_time = 1.1034s	pcount = 0
+epoch = 3	loss = 9916.9443	mf_loss = 0.2582	l2_loss = 113731.8594	updated_lr = 0.0097	epoch_time = 1.1000s	pcount = 0
+epoch = 4	loss = 9208.0322	mf_loss = 0.2282	l2_loss = 129457.5156	updated_lr = 0.0096	epoch_time = 1.0885s	pcount = 0
+epoch = 5	loss = 8977.8535	mf_loss = 0.2263	l2_loss = 135415.2500	updated_lr = 0.0095	epoch_time = 1.1090s	pcount = 0
+epoch = 6	loss = 8384.1035	mf_loss = 0.1956	l2_loss = 140227.6406	updated_lr = 0.0094	epoch_time = 1.1173s	pcount = 0
+epoch = 7	loss = 8139.1606	mf_loss = 0.1979	l2_loss = 142894.4375	updated_lr = 0.0093	epoch_time = 1.1060s	pcount = 0
+epoch = 8	loss = 7943.7461	mf_loss = 0.1926	l2_loss = 145388.7656	updated_lr = 0.0092	epoch_time = 1.1212s	pcount = 0
+epoch = 9	loss = 7936.3428	mf_loss = 0.1949	l2_loss = 146726.1562	updated_lr = 0.0091	epoch_time = 1.1042s	pcount = 0
+epoch = 10	loss = 7397.4072	mf_loss = 0.1800	l2_loss = 148892.6094	updated_lr = 0.0090	epoch_time = 1.1584s	pcount = 0
+epoch = 11	loss = 7230.2822	mf_loss = 0.1773	l2_loss = 152587.1250	updated_lr = 0.0090	epoch_time = 1.1166s	pcount = 0
+epoch = 12	loss = 6865.1899	mf_loss = 0.1659	l2_loss = 154582.5156	updated_lr = 0.0089	epoch_time = 1.1048s	pcount = 0
+epoch = 13	loss = 6820.5830	mf_loss = 0.1686	l2_loss = 157273.3125	updated_lr = 0.0088	epoch_time = 1.0894s	pcount = 0
+epoch = 14	loss = 6787.6050	mf_loss = 0.1596	l2_loss = 161105.7969	updated_lr = 0.0087	epoch_time = 1.1079s	pcount = 0
+epoch = 15	loss = 6517.5859	mf_loss = 0.1493	l2_loss = 162181.1094	updated_lr = 0.0086	epoch_time = 1.1146s	pcount = 0
+epoch = 16	loss = 6602.5171	mf_loss = 0.1533	l2_loss = 165625.7031	updated_lr = 0.0085	epoch_time = 1.0944s	pcount = 0
+epoch = 17	loss = 6538.3833	mf_loss = 0.1490	l2_loss = 168521.6875	updated_lr = 0.0084	epoch_time = 1.0930s	pcount = 0
+epoch = 18	loss = 6391.3057	mf_loss = 0.1493	l2_loss = 168169.8281	updated_lr = 0.0083	epoch_time = 1.1026s	pcount = 0
+epoch = 19	loss = 6329.3999	mf_loss = 0.1482	l2_loss = 170192.1094	updated_lr = 0.0083	epoch_time = 1.1324s	pcount = 0
+epoch = 20	loss = 5944.7432	mf_loss = 0.1300	l2_loss = 173436.3750	updated_lr = 0.0082	epoch_time = 1.1131s	pcount = 0
+
+Evaluation before epoch 20 ......
+0it [00:00, ?it/s]220it [00:00, 2198.73it/s]450it [00:00, 2256.19it/s]678it [00:00, 2263.13it/s]906it [00:00, 2267.67it/s]1140it [00:00, 2291.97it/s]1370it [00:00, 2276.84it/s]1598it [00:00, 2256.95it/s]1824it [00:00, 2253.67it/s]2051it [00:00, 2257.25it/s]2280it [00:01, 2265.90it/s]2507it [00:01, 2258.37it/s]2733it [00:01, 2227.28it/s]2956it [00:01, 2201.64it/s]3184it [00:01, 2223.80it/s]3417it [00:01, 2254.80it/s]3655it [00:01, 2290.15it/s]3890it [00:01, 2305.80it/s]4126it [00:01, 2321.09it/s]4359it [00:01, 2310.98it/s]4597it [00:02, 2329.90it/s]4831it [00:02, 2323.60it/s]5064it [00:02, 2320.01it/s]5305it [00:02, 2346.57it/s]5543it [00:02, 2355.79it/s]5784it [00:02, 2365.75it/s]6024it [00:02, 2375.57it/s]6262it [00:02, 2356.80it/s]6505it [00:02, 2378.55it/s]6743it [00:02, 2357.31it/s]6982it [00:03, 2366.56it/s]7225it [00:03, 2382.86it/s]7464it [00:03, 2365.76it/s]7701it [00:03, 2351.92it/s]7942it [00:03, 2367.78it/s]8186it [00:03, 2387.46it/s]8425it [00:03, 2385.25it/s]8667it [00:03, 2394.03it/s]8908it [00:03, 2397.74it/s]9148it [00:03, 2385.76it/s]9387it [00:04, 2376.60it/s]9626it [00:04, 2379.39it/s]9869it [00:04, 2391.59it/s]10112it [00:04, 2400.80it/s]10359it [00:04, 2420.43it/s]10607it [00:04, 2436.69it/s]10857it [00:04, 2453.89it/s]11103it [00:04, 2449.39it/s]11354it [00:04, 2464.34it/s]11601it [00:04, 2455.15it/s]11851it [00:05, 2467.94it/s]12098it [00:05, 2450.36it/s]12346it [00:05, 2456.91it/s]12601it [00:05, 2484.60it/s]12850it [00:05, 2482.31it/s]13105it [00:05, 2501.51it/s]13357it [00:05, 2504.38it/s]13608it [00:05, 2503.28it/s]13859it [00:05, 2478.60it/s]14112it [00:05, 2491.50it/s]14367it [00:06, 2506.57it/s]14624it [00:06, 2523.50it/s]14879it [00:06, 2529.18it/s]15132it [00:06, 2520.85it/s]15386it [00:06, 2524.39it/s]15642it [00:06, 2532.88it/s]15900it [00:06, 2545.93it/s]16163it [00:06, 2568.05it/s]16424it [00:06, 2577.56it/s]16682it [00:06, 2571.01it/s]16941it [00:07, 2575.46it/s]17199it [00:07, 2565.41it/s]17463it [00:07, 2585.47it/s]17727it [00:07, 2600.46it/s]17990it [00:07, 2608.72it/s]18257it [00:07, 2625.73it/s]18524it [00:07, 2637.77it/s]18795it [00:07, 2659.13it/s]19061it [00:07, 2650.13it/s]19327it [00:07, 2652.60it/s]19445it [00:08, 2428.65it/s]
+valid_results_dict =  {'precision@10': 0.007099254307019673, 'precision@20': 0.005893288763178027, 'recall@10': 0.05901319962286792, 'recall@20': 0.0936721889578665, 'ndcg@10': 0.0322336344576487, 'ndcg@20': 0.04103006354233429}
+0it [00:00, ?it/s]221it [00:00, 2207.27it/s]453it [00:00, 2269.44it/s]681it [00:00, 2270.82it/s]912it [00:00, 2283.03it/s]1146it [00:00, 2303.18it/s]1377it [00:00, 2295.10it/s]1607it [00:00, 2272.50it/s]1835it [00:00, 2267.39it/s]2062it [00:00, 2266.32it/s]2295it [00:01, 2285.74it/s]2524it [00:01, 2282.99it/s]2753it [00:01, 2236.15it/s]2977it [00:01, 2207.53it/s]3208it [00:01, 2237.40it/s]3441it [00:01, 2263.03it/s]3675it [00:01, 2282.97it/s]3904it [00:01, 2277.87it/s]4142it [00:01, 2307.04it/s]4378it [00:01, 2321.24it/s]4622it [00:02, 2354.94it/s]4858it [00:02, 2340.45it/s]5093it [00:02, 2342.37it/s]5329it [00:02, 2345.43it/s]5564it [00:02, 2325.43it/s]5806it [00:02, 2353.16it/s]6042it [00:02, 2350.52it/s]6278it [00:02, 2335.78it/s]6521it [00:02, 2361.31it/s]6758it [00:02, 2344.61it/s]6994it [00:03, 2347.65it/s]7234it [00:03, 2362.34it/s]7471it [00:03, 2335.71it/s]7708it [00:03, 2345.35it/s]7946it [00:03, 2354.85it/s]8187it [00:03, 2369.17it/s]8427it [00:03, 2378.11it/s]8668it [00:03, 2386.35it/s]8913it [00:03, 2403.49it/s]9155it [00:03, 2407.99it/s]9401it [00:04, 2418.73it/s]9644it [00:04, 2421.87it/s]9887it [00:04, 2417.71it/s]10129it [00:04, 2416.19it/s]10375it [00:04, 2426.50it/s]10623it [00:04, 2440.45it/s]10874it [00:04, 2460.19it/s]11121it [00:04, 2461.40it/s]11373it [00:04, 2477.90it/s]11621it [00:04, 2458.04it/s]11869it [00:05, 2462.68it/s]12116it [00:05, 2451.12it/s]12365it [00:05, 2460.29it/s]12621it [00:05, 2488.91it/s]12875it [00:05, 2502.12it/s]13128it [00:05, 2508.23it/s]13381it [00:05, 2513.19it/s]13637it [00:05, 2524.68it/s]13890it [00:05, 2516.00it/s]14146it [00:05, 2528.70it/s]14402it [00:06, 2537.63it/s]14656it [00:06, 2537.02it/s]14917it [00:06, 2558.32it/s]15174it [00:06, 2561.16it/s]15431it [00:06, 2555.16it/s]15687it [00:06, 2555.84it/s]15947it [00:06, 2568.80it/s]16206it [00:06, 2574.59it/s]16466it [00:06, 2580.05it/s]16725it [00:06, 2568.11it/s]16989it [00:07, 2588.65it/s]17248it [00:07, 2564.16it/s]17505it [00:07, 2557.41it/s]17769it [00:07, 2581.65it/s]18032it [00:07, 2595.48it/s]18300it [00:07, 2619.48it/s]18570it [00:07, 2640.88it/s]18839it [00:07, 2654.13it/s]19107it [00:07, 2660.40it/s]19374it [00:07, 2658.75it/s]19445it [00:07, 2433.93it/s]
+test_results_dict =  {'precision@10': 0.007839804577011916, 'precision@20': 0.006227564926716194, 'recall@10': 0.06302290509696014, 'recall@20': 0.0954657536686336, 'ndcg@10': 0.034558906846820545, 'ndcg@20': 0.04293374052556715}
+updated early_stop_test_results_dict =  {'precision@10': 0.007839804577011916, 'precision@20': 0.006227564926716194, 'recall@10': 0.06302290509696014, 'recall@20': 0.0954657536686336, 'ndcg@10': 0.034558906846820545, 'ndcg@20': 0.04293374052556715}
+epoch = 21	loss = 6302.7324	mf_loss = 0.1491	l2_loss = 174109.4062	updated_lr = 0.0081	epoch_time = 1.1051s	pcount = 0
+epoch = 22	loss = 6072.7437	mf_loss = 0.1413	l2_loss = 174675.4062	updated_lr = 0.0080	epoch_time = 1.1211s	pcount = 0
+epoch = 23	loss = 5992.6812	mf_loss = 0.1409	l2_loss = 177253.3125	updated_lr = 0.0079	epoch_time = 1.1062s	pcount = 0
+epoch = 24	loss = 6009.0146	mf_loss = 0.1451	l2_loss = 178582.7500	updated_lr = 0.0079	epoch_time = 1.0907s	pcount = 0
+epoch = 25	loss = 5645.3218	mf_loss = 0.1237	l2_loss = 177304.9688	updated_lr = 0.0078	epoch_time = 1.1147s	pcount = 0
+epoch = 26	loss = 5916.3228	mf_loss = 0.1375	l2_loss = 178516.7812	updated_lr = 0.0077	epoch_time = 1.1026s	pcount = 0
+epoch = 27	loss = 5545.1411	mf_loss = 0.1309	l2_loss = 178297.7812	updated_lr = 0.0076	epoch_time = 1.1258s	pcount = 0
+epoch = 28	loss = 5538.0811	mf_loss = 0.1267	l2_loss = 179764.9531	updated_lr = 0.0075	epoch_time = 1.1176s	pcount = 0
+epoch = 29	loss = 5692.5635	mf_loss = 0.1313	l2_loss = 178678.8750	updated_lr = 0.0075	epoch_time = 1.1005s	pcount = 0
+epoch = 30	loss = 5476.9517	mf_loss = 0.1216	l2_loss = 181641.6406	updated_lr = 0.0074	epoch_time = 1.0690s	pcount = 0
+epoch = 31	loss = 5537.0835	mf_loss = 0.1198	l2_loss = 180568.7031	updated_lr = 0.0073	epoch_time = 1.0869s	pcount = 0
+epoch = 32	loss = 5483.0010	mf_loss = 0.1192	l2_loss = 180703.9062	updated_lr = 0.0072	epoch_time = 1.1497s	pcount = 0
+epoch = 33	loss = 5513.3467	mf_loss = 0.1171	l2_loss = 179691.9688	updated_lr = 0.0072	epoch_time = 1.0903s	pcount = 0
+epoch = 34	loss = 5329.9844	mf_loss = 0.1192	l2_loss = 180675.7188	updated_lr = 0.0071	epoch_time = 1.1063s	pcount = 0
+epoch = 35	loss = 5322.7178	mf_loss = 0.1221	l2_loss = 182997.3750	updated_lr = 0.0070	epoch_time = 1.0820s	pcount = 0
+epoch = 36	loss = 5185.5361	mf_loss = 0.1165	l2_loss = 180588.2031	updated_lr = 0.0070	epoch_time = 1.1006s	pcount = 0
+epoch = 37	loss = 4986.7754	mf_loss = 0.1086	l2_loss = 181256.9688	updated_lr = 0.0069	epoch_time = 1.0904s	pcount = 0
+epoch = 38	loss = 5154.9756	mf_loss = 0.1176	l2_loss = 182560.6875	updated_lr = 0.0068	epoch_time = 1.1021s	pcount = 0
+epoch = 39	loss = 5085.2324	mf_loss = 0.1154	l2_loss = 181307.8906	updated_lr = 0.0068	epoch_time = 1.1114s	pcount = 0
+epoch = 40	loss = 5240.2437	mf_loss = 0.1147	l2_loss = 181572.4844	updated_lr = 0.0067	epoch_time = 1.1193s	pcount = 0
+
+Evaluation before epoch 40 ......
+0it [00:00, ?it/s]221it [00:00, 2203.30it/s]442it [00:00, 2202.78it/s]666it [00:00, 2218.76it/s]892it [00:00, 2233.56it/s]1126it [00:00, 2269.95it/s]1353it [00:00, 2263.93it/s]1580it [00:00, 2258.46it/s]1806it [00:00, 2251.74it/s]2032it [00:00, 2232.61it/s]2264it [00:01, 2258.99it/s]2490it [00:01, 2248.37it/s]2715it [00:01, 2225.16it/s]2938it [00:01, 2209.16it/s]3164it [00:01, 2223.36it/s]3394it [00:01, 2244.48it/s]3633it [00:01, 2286.64it/s]3871it [00:01, 2313.73it/s]4110it [00:01, 2334.10it/s]4347it [00:01, 2342.96it/s]4585it [00:02, 2351.59it/s]4821it [00:02, 2342.09it/s]5056it [00:02, 2333.14it/s]5296it [00:02, 2352.92it/s]5536it [00:02, 2366.84it/s]5778it [00:02, 2379.74it/s]6018it [00:02, 2383.24it/s]6257it [00:02, 2367.19it/s]6503it [00:02, 2392.86it/s]6743it [00:02, 2379.06it/s]6986it [00:03, 2393.55it/s]7227it [00:03, 2397.18it/s]7467it [00:03, 2348.31it/s]7703it [00:03, 2329.38it/s]7945it [00:03, 2354.71it/s]8186it [00:03, 2368.67it/s]8425it [00:03, 2370.25it/s]8669it [00:03, 2389.13it/s]8914it [00:03, 2405.03it/s]9160it [00:03, 2420.22it/s]9405it [00:04, 2426.47it/s]9651it [00:04, 2434.14it/s]9896it [00:04, 2436.68it/s]10140it [00:04, 2432.85it/s]10385it [00:04, 2437.18it/s]10633it [00:04, 2449.50it/s]10882it [00:04, 2461.11it/s]11129it [00:04, 2457.14it/s]11384it [00:04, 2483.05it/s]11633it [00:04, 2472.56it/s]11884it [00:05, 2482.58it/s]12133it [00:05, 2465.37it/s]12383it [00:05, 2473.10it/s]12639it [00:05, 2498.32it/s]12892it [00:05, 2507.30it/s]13145it [00:05, 2512.40it/s]13399it [00:05, 2520.08it/s]13653it [00:05, 2525.95it/s]13906it [00:05, 2509.59it/s]14164it [00:05, 2529.62it/s]14422it [00:06, 2543.26it/s]14677it [00:06, 2534.49it/s]14935it [00:06, 2545.86it/s]15192it [00:06, 2550.79it/s]15448it [00:06, 2552.00it/s]15707it [00:06, 2561.97it/s]15971it [00:06, 2584.59it/s]16233it [00:06, 2594.41it/s]16493it [00:06, 2595.40it/s]16753it [00:06, 2591.42it/s]17015it [00:07, 2597.46it/s]17275it [00:07, 2585.95it/s]17541it [00:07, 2606.74it/s]17807it [00:07, 2622.16it/s]18070it [00:07, 2611.42it/s]18334it [00:07, 2617.31it/s]18603it [00:07, 2637.41it/s]18875it [00:07, 2660.70it/s]19142it [00:07, 2655.52it/s]19408it [00:07, 2639.28it/s]19445it [00:07, 2438.07it/s]
+valid_results_dict =  {'precision@10': 0.007392388788891603, 'precision@20': 0.006070712265363669, 'recall@10': 0.06161626810662553, 'recall@20': 0.09695544208940969, 'ndcg@10': 0.03353531318248501, 'ndcg@20': 0.042508312711447734}
+0it [00:00, ?it/s]226it [00:00, 2257.62it/s]456it [00:00, 2279.96it/s]684it [00:00, 2260.20it/s]911it [00:00, 2256.24it/s]1143it [00:00, 2275.03it/s]1371it [00:00, 2260.75it/s]1598it [00:00, 2242.88it/s]1823it [00:00, 2244.88it/s]2049it [00:00, 2249.04it/s]2282it [00:01, 2273.26it/s]2511it [00:01, 2276.00it/s]2739it [00:01, 2244.40it/s]2964it [00:01, 2210.17it/s]3193it [00:01, 2231.67it/s]3428it [00:01, 2264.27it/s]3666it [00:01, 2296.44it/s]3896it [00:01, 2282.32it/s]4134it [00:01, 2309.21it/s]4371it [00:01, 2325.12it/s]4611it [00:02, 2345.53it/s]4846it [00:02, 2329.77it/s]5080it [00:02, 2318.87it/s]5322it [00:02, 2347.45it/s]5557it [00:02, 2341.96it/s]5801it [00:02, 2367.87it/s]6040it [00:02, 2372.77it/s]6278it [00:02, 2367.76it/s]6525it [00:02, 2398.06it/s]6765it [00:02, 2378.18it/s]7005it [00:03, 2383.62it/s]7250it [00:03, 2401.58it/s]7491it [00:03, 2355.50it/s]7728it [00:03, 2357.01it/s]7972it [00:03, 2379.78it/s]8217it [00:03, 2400.26it/s]8458it [00:03, 2401.58it/s]8703it [00:03, 2413.22it/s]8953it [00:03, 2436.92it/s]9198it [00:03, 2439.59it/s]9448it [00:04, 2456.31it/s]9694it [00:04, 2449.37it/s]9939it [00:04, 2431.16it/s]10186it [00:04, 2441.88it/s]10432it [00:04, 2447.05it/s]10685it [00:04, 2470.28it/s]10936it [00:04, 2481.08it/s]11185it [00:04, 2481.32it/s]11435it [00:04, 2486.44it/s]11684it [00:04, 2486.20it/s]11933it [00:05, 2477.55it/s]12183it [00:05, 2481.75it/s]12437it [00:05, 2497.61it/s]12693it [00:05, 2514.23it/s]12946it [00:05, 2517.88it/s]13201it [00:05, 2527.39it/s]13454it [00:05, 2516.85it/s]13712it [00:05, 2532.95it/s]13966it [00:05, 2521.39it/s]14227it [00:05, 2546.56it/s]14488it [00:06, 2562.77it/s]14745it [00:06, 2060.11it/s]14999it [00:06, 2182.60it/s]15255it [00:06, 2281.45it/s]15511it [00:06, 2356.99it/s]15767it [00:06, 2411.95it/s]16027it [00:06, 2464.44it/s]16287it [00:06, 2503.32it/s]16544it [00:06, 2522.29it/s]16802it [00:07, 2538.70it/s]17063it [00:07, 2558.27it/s]17323it [00:07, 2569.13it/s]17589it [00:07, 2594.57it/s]17852it [00:07, 2602.48it/s]18118it [00:07, 2617.86it/s]18386it [00:07, 2632.64it/s]18656it [00:07, 2650.13it/s]18923it [00:07, 2654.82it/s]19190it [00:07, 2656.41it/s]19445it [00:08, 2419.04it/s]
+test_results_dict =  {'precision@10': 0.008148367189508683, 'precision@20': 0.006538698894317103, 'recall@10': 0.06579713010055002, 'recall@20': 0.10146794766902766, 'ndcg@10': 0.03591343905895438, 'ndcg@20': 0.04504281243736079}
+updated early_stop_test_results_dict =  {'precision@10': 0.008148367189508683, 'precision@20': 0.006538698894317103, 'recall@10': 0.06579713010055002, 'recall@20': 0.10146794766902766, 'ndcg@10': 0.03591343905895438, 'ndcg@20': 0.04504281243736079}
+epoch = 41	loss = 4920.1870	mf_loss = 0.1031	l2_loss = 183049.7031	updated_lr = 0.0066	epoch_time = 1.1209s	pcount = 0
+epoch = 42	loss = 4977.2749	mf_loss = 0.1186	l2_loss = 182376.0938	updated_lr = 0.0066	epoch_time = 1.1121s	pcount = 0
+epoch = 43	loss = 5144.5669	mf_loss = 0.1128	l2_loss = 182222.4688	updated_lr = 0.0065	epoch_time = 1.1092s	pcount = 0
+epoch = 44	loss = 5166.2485	mf_loss = 0.1112	l2_loss = 182102.0938	updated_lr = 0.0064	epoch_time = 1.1134s	pcount = 0
+epoch = 45	loss = 5004.8232	mf_loss = 0.1060	l2_loss = 182972.4688	updated_lr = 0.0064	epoch_time = 1.1142s	pcount = 0
+epoch = 46	loss = 5046.8032	mf_loss = 0.1130	l2_loss = 182466.8438	updated_lr = 0.0063	epoch_time = 1.1011s	pcount = 0
+epoch = 47	loss = 4957.7544	mf_loss = 0.1025	l2_loss = 182830.3438	updated_lr = 0.0062	epoch_time = 1.1053s	pcount = 0
+epoch = 48	loss = 4844.0488	mf_loss = 0.1069	l2_loss = 184531.2031	updated_lr = 0.0062	epoch_time = 1.1376s	pcount = 0
+epoch = 49	loss = 4820.5420	mf_loss = 0.1008	l2_loss = 184133.7500	updated_lr = 0.0061	epoch_time = 1.1282s	pcount = 0
+epoch = 50	loss = 4904.5854	mf_loss = 0.1088	l2_loss = 183616.5312	updated_lr = 0.0061	epoch_time = 1.1195s	pcount = 0
+epoch = 51	loss = 4989.6074	mf_loss = 0.1114	l2_loss = 183808.8438	updated_lr = 0.0060	epoch_time = 1.1577s	pcount = 0
+epoch = 52	loss = 4864.9453	mf_loss = 0.1063	l2_loss = 185514.7500	updated_lr = 0.0059	epoch_time = 1.1061s	pcount = 0
+epoch = 53	loss = 4579.6396	mf_loss = 0.1004	l2_loss = 184247.0000	updated_lr = 0.0059	epoch_time = 1.1346s	pcount = 0
+epoch = 54	loss = 4718.2446	mf_loss = 0.1059	l2_loss = 183273.1406	updated_lr = 0.0058	epoch_time = 1.1172s	pcount = 0
+epoch = 55	loss = 4705.8882	mf_loss = 0.1036	l2_loss = 182872.0469	updated_lr = 0.0058	epoch_time = 1.0952s	pcount = 0
+epoch = 56	loss = 4573.4741	mf_loss = 0.0968	l2_loss = 182284.9062	updated_lr = 0.0057	epoch_time = 1.1422s	pcount = 0
+epoch = 57	loss = 4828.0713	mf_loss = 0.1116	l2_loss = 182699.9062	updated_lr = 0.0056	epoch_time = 1.1086s	pcount = 0
+epoch = 58	loss = 4670.4009	mf_loss = 0.0949	l2_loss = 183434.3438	updated_lr = 0.0056	epoch_time = 1.1159s	pcount = 0
+epoch = 59	loss = 4736.7852	mf_loss = 0.0977	l2_loss = 185500.2656	updated_lr = 0.0055	epoch_time = 1.1110s	pcount = 0
+epoch = 60	loss = 4604.1216	mf_loss = 0.1025	l2_loss = 187239.4531	updated_lr = 0.0055	epoch_time = 1.1009s	pcount = 0
+
+Evaluation before epoch 60 ......
+0it [00:00, ?it/s]221it [00:00, 2206.21it/s]453it [00:00, 2271.76it/s]681it [00:00, 2267.26it/s]911it [00:00, 2279.37it/s]1144it [00:00, 2297.32it/s]1374it [00:00, 2287.04it/s]1603it [00:00, 2265.20it/s]1830it [00:00, 2245.55it/s]2055it [00:00, 2229.01it/s]2283it [00:01, 2240.78it/s]2511it [00:01, 2251.28it/s]2737it [00:01, 2222.76it/s]2960it [00:01, 2199.94it/s]3189it [00:01, 2224.68it/s]3423it [00:01, 2257.30it/s]3662it [00:01, 2295.49it/s]3894it [00:01, 2301.02it/s]4133it [00:01, 2326.68it/s]4366it [00:01, 2321.31it/s]4602it [00:02, 2330.66it/s]4836it [00:02, 2314.63it/s]5070it [00:02, 2321.23it/s]5311it [00:02, 2345.72it/s]5547it [00:02, 2343.60it/s]5792it [00:02, 2374.97it/s]6031it [00:02, 2379.04it/s]6269it [00:02, 2353.03it/s]6509it [00:02, 2366.17it/s]6746it [00:02, 2351.27it/s]6991it [00:03, 2377.80it/s]7234it [00:03, 2391.27it/s]7474it [00:03, 2355.35it/s]7710it [00:03, 2355.65it/s]7952it [00:03, 2374.63it/s]8196it [00:03, 2393.33it/s]8436it [00:03, 2390.76it/s]8679it [00:03, 2402.20it/s]8927it [00:03, 2424.35it/s]9170it [00:03, 2425.24it/s]9413it [00:04, 2422.97it/s]9659it [00:04, 2431.92it/s]9903it [00:04, 2425.75it/s]10146it [00:04, 2425.66it/s]10389it [00:04, 2424.74it/s]10636it [00:04, 2437.05it/s]10885it [00:04, 2452.61it/s]11131it [00:04, 2447.26it/s]11385it [00:04, 2473.30it/s]11633it [00:04, 2451.34it/s]11884it [00:05, 2468.56it/s]12131it [00:05, 2465.03it/s]12379it [00:05, 2469.17it/s]12632it [00:05, 2485.06it/s]12883it [00:05, 2490.70it/s]13133it [00:05, 2491.48it/s]13383it [00:05, 2490.77it/s]13638it [00:05, 2508.44it/s]13889it [00:05, 2503.32it/s]14146it [00:05, 2520.02it/s]14399it [00:06, 2516.21it/s]14654it [00:06, 2523.94it/s]14914it [00:06, 2545.47it/s]15171it [00:06, 2550.20it/s]15427it [00:06, 2525.99it/s]15683it [00:06, 2533.10it/s]15945it [00:06, 2557.05it/s]16208it [00:06, 2577.40it/s]16469it [00:06, 2584.47it/s]16728it [00:06, 2579.18it/s]16993it [00:07, 2598.23it/s]17253it [00:07, 2588.49it/s]17518it [00:07, 2604.32it/s]17782it [00:07, 2612.90it/s]18048it [00:07, 2626.89it/s]18314it [00:07, 2636.62it/s]18580it [00:07, 2642.60it/s]18845it [00:07, 2644.32it/s]19110it [00:07, 2644.69it/s]19375it [00:07, 2627.30it/s]19445it [00:07, 2433.00it/s]
+valid_results_dict =  {'precision@10': 0.007572383646181384, 'precision@20': 0.006183851889945818, 'recall@10': 0.0634017681127478, 'recall@20': 0.0991976025174791, 'ndcg@10': 0.03481093747792445, 'ndcg@20': 0.04387974447187301}
+0it [00:00, ?it/s]222it [00:00, 2218.18it/s]454it [00:00, 2272.16it/s]682it [00:00, 2266.79it/s]909it [00:00, 2238.73it/s]1133it [00:00, 2224.30it/s]1360it [00:00, 2238.12it/s]1586it [00:00, 2242.83it/s]1812it [00:00, 2246.33it/s]2037it [00:00, 2244.47it/s]2270it [00:01, 2269.46it/s]2497it [00:01, 2267.45it/s]2724it [00:01, 2240.59it/s]2949it [00:01, 2218.44it/s]3171it [00:01, 2215.64it/s]3393it [00:01, 2207.55it/s]3630it [00:01, 2255.10it/s]3862it [00:01, 2272.92it/s]4094it [00:01, 2285.86it/s]4326it [00:01, 2295.78it/s]4559it [00:02, 2304.92it/s]4790it [00:02, 2287.97it/s]5022it [00:02, 2296.59it/s]5264it [00:02, 2331.36it/s]5503it [00:02, 2347.94it/s]5742it [00:02, 2359.13it/s]5984it [00:02, 2375.25it/s]6222it [00:02, 2344.72it/s]6466it [00:02, 2371.36it/s]6704it [00:02, 2365.00it/s]6941it [00:03, 2346.83it/s]7182it [00:03, 2363.11it/s]7419it [00:03, 2356.26it/s]7655it [00:03, 2331.63it/s]7896it [00:03, 2353.73it/s]8140it [00:03, 2378.60it/s]8381it [00:03, 2386.49it/s]8624it [00:03, 2398.08it/s]8870it [00:03, 2414.37it/s]9113it [00:03, 2418.87it/s]9363it [00:04, 2440.83it/s]9608it [00:04, 2438.18it/s]9852it [00:04, 2435.69it/s]10096it [00:04, 2428.15it/s]10342it [00:04, 2436.20it/s]10588it [00:04, 2442.10it/s]10837it [00:04, 2453.80it/s]11083it [00:04, 2435.41it/s]11333it [00:04, 2452.17it/s]11581it [00:04, 2458.41it/s]11827it [00:05, 2455.47it/s]12073it [00:05, 2447.58it/s]12322it [00:05, 2458.28it/s]12579it [00:05, 2490.33it/s]12829it [00:05, 2444.15it/s]13085it [00:05, 2476.65it/s]13338it [00:05, 2490.07it/s]13590it [00:05, 2498.27it/s]13840it [00:05, 2493.25it/s]14097it [00:05, 2513.89it/s]14353it [00:06, 2525.33it/s]14610it [00:06, 2536.73it/s]14867it [00:06, 2546.37it/s]15123it [00:06, 2550.29it/s]15379it [00:06, 2543.62it/s]15634it [00:06, 2542.44it/s]15892it [00:06, 2551.49it/s]16153it [00:06, 2568.50it/s]16415it [00:06, 2580.42it/s]16674it [00:06, 2582.00it/s]16936it [00:07, 2593.23it/s]17196it [00:07, 2568.56it/s]17459it [00:07, 2585.08it/s]17722it [00:07, 2597.61it/s]17985it [00:07, 2605.52it/s]18254it [00:07, 2628.94it/s]18521it [00:07, 2640.36it/s]18793it [00:07, 2661.70it/s]19060it [00:07, 2656.40it/s]19327it [00:07, 2658.14it/s]19445it [00:08, 2426.98it/s]
+test_results_dict =  {'precision@10': 0.008210079712008038, 'precision@20': 0.0066261249678578535, 'recall@10': 0.06622779312056763, 'recall@20': 0.1028313595492819, 'ndcg@10': 0.03663805025278645, 'ndcg@20': 0.0460382413546433}
+updated early_stop_test_results_dict =  {'precision@10': 0.008210079712008038, 'precision@20': 0.0066261249678578535, 'recall@10': 0.06622779312056763, 'recall@20': 0.1028313595492819, 'ndcg@10': 0.03663805025278645, 'ndcg@20': 0.0460382413546433}
+epoch = 61	loss = 4438.1538	mf_loss = 0.0976	l2_loss = 186649.3750	updated_lr = 0.0054	epoch_time = 1.1008s	pcount = 0
+epoch = 62	loss = 4452.1509	mf_loss = 0.0926	l2_loss = 185960.1562	updated_lr = 0.0054	epoch_time = 1.1120s	pcount = 0
+epoch = 63	loss = 4396.3516	mf_loss = 0.0991	l2_loss = 185406.8281	updated_lr = 0.0053	epoch_time = 1.1093s	pcount = 0
+epoch = 64	loss = 4564.2690	mf_loss = 0.0986	l2_loss = 186493.9219	updated_lr = 0.0053	epoch_time = 1.0880s	pcount = 0
+epoch = 65	loss = 4498.9829	mf_loss = 0.1000	l2_loss = 186636.3438	updated_lr = 0.0052	epoch_time = 1.1184s	pcount = 0
+epoch = 66	loss = 4544.1279	mf_loss = 0.1012	l2_loss = 185670.5625	updated_lr = 0.0052	epoch_time = 1.0888s	pcount = 0
+epoch = 67	loss = 4359.5342	mf_loss = 0.0923	l2_loss = 184982.0000	updated_lr = 0.0051	epoch_time = 1.0968s	pcount = 0
+epoch = 68	loss = 4352.2710	mf_loss = 0.0886	l2_loss = 185533.8438	updated_lr = 0.0050	epoch_time = 1.1256s	pcount = 0
+epoch = 69	loss = 4226.8618	mf_loss = 0.0931	l2_loss = 186140.5312	updated_lr = 0.0050	epoch_time = 1.1066s	pcount = 0
+epoch = 70	loss = 4220.2124	mf_loss = 0.0864	l2_loss = 185610.9375	updated_lr = 0.0049	epoch_time = 1.1076s	pcount = 0
+epoch = 71	loss = 4217.5723	mf_loss = 0.0835	l2_loss = 186877.5938	updated_lr = 0.0049	epoch_time = 1.1357s	pcount = 0
+epoch = 72	loss = 4298.2852	mf_loss = 0.0906	l2_loss = 186466.1094	updated_lr = 0.0048	epoch_time = 1.1135s	pcount = 0
+epoch = 73	loss = 4378.1826	mf_loss = 0.0959	l2_loss = 187014.0938	updated_lr = 0.0048	epoch_time = 1.1224s	pcount = 0
+epoch = 74	loss = 4417.4048	mf_loss = 0.0915	l2_loss = 187138.7188	updated_lr = 0.0048	epoch_time = 1.1114s	pcount = 0
+epoch = 75	loss = 4330.6465	mf_loss = 0.0900	l2_loss = 186591.1875	updated_lr = 0.0047	epoch_time = 1.1258s	pcount = 0
+epoch = 76	loss = 4252.3350	mf_loss = 0.0941	l2_loss = 187283.5781	updated_lr = 0.0047	epoch_time = 1.1243s	pcount = 0
+epoch = 77	loss = 4152.9170	mf_loss = 0.0928	l2_loss = 187820.2969	updated_lr = 0.0046	epoch_time = 1.1094s	pcount = 0
+epoch = 78	loss = 4166.7549	mf_loss = 0.0882	l2_loss = 186680.3438	updated_lr = 0.0046	epoch_time = 1.0908s	pcount = 0
+epoch = 79	loss = 4208.8115	mf_loss = 0.0888	l2_loss = 187693.8750	updated_lr = 0.0045	epoch_time = 1.1252s	pcount = 0
+epoch = 80	loss = 4202.3193	mf_loss = 0.0869	l2_loss = 186673.0312	updated_lr = 0.0045	epoch_time = 1.1024s	pcount = 0
+
+Evaluation before epoch 80 ......
+0it [00:00, ?it/s]224it [00:00, 2237.77it/s]454it [00:00, 2271.80it/s]682it [00:00, 2274.30it/s]913it [00:00, 2287.93it/s]1145it [00:00, 2299.32it/s]1375it [00:00, 2288.83it/s]1604it [00:00, 2267.49it/s]1831it [00:00, 2259.65it/s]2057it [00:00, 2247.72it/s]2286it [00:01, 2258.56it/s]2512it [00:01, 2258.20it/s]2738it [00:01, 2228.68it/s]2961it [00:01, 2206.46it/s]3190it [00:01, 2229.65it/s]3422it [00:01, 2255.93it/s]3659it [00:01, 2289.15it/s]3893it [00:01, 2302.53it/s]4133it [00:01, 2331.08it/s]4372it [00:01, 2348.18it/s]4615it [00:02, 2369.79it/s]4853it [00:02, 2348.74it/s]5088it [00:02, 2339.00it/s]5327it [00:02, 2352.80it/s]5563it [00:02, 2353.56it/s]5807it [00:02, 2376.60it/s]6045it [00:02, 2372.31it/s]6283it [00:02, 2354.68it/s]6528it [00:02, 2382.08it/s]6767it [00:02, 2373.82it/s]7009it [00:03, 2386.26it/s]7250it [00:03, 2392.92it/s]7490it [00:03, 2349.20it/s]7727it [00:03, 2354.58it/s]7966it [00:03, 2364.15it/s]8208it [00:03, 2377.67it/s]8446it [00:03, 2375.05it/s]8689it [00:03, 2389.79it/s]8929it [00:03, 2384.45it/s]9173it [00:03, 2399.26it/s]9420it [00:04, 2418.45it/s]9668it [00:04, 2435.47it/s]9912it [00:04, 2434.89it/s]10162it [00:04, 2451.57it/s]10408it [00:04, 2445.40it/s]10655it [00:04, 2452.67it/s]10905it [00:04, 2463.90it/s]11152it [00:04, 2457.37it/s]11403it [00:04, 2470.71it/s]11651it [00:04, 2455.70it/s]11899it [00:05, 2462.69it/s]12146it [00:05, 2454.90it/s]12396it [00:05, 2465.76it/s]12653it [00:05, 2493.58it/s]12904it [00:05, 2496.26it/s]13155it [00:05, 2498.92it/s]13406it [00:05, 2500.66it/s]13658it [00:05, 2503.95it/s]13909it [00:05, 2496.64it/s]14163it [00:05, 2509.25it/s]14414it [00:06, 2508.63it/s]14665it [00:06, 2503.29it/s]14922it [00:06, 2521.62it/s]15180it [00:06, 2538.28it/s]15437it [00:06, 2547.65it/s]15695it [00:06, 2556.53it/s]15955it [00:06, 2569.17it/s]16217it [00:06, 2581.66it/s]16476it [00:06, 2581.68it/s]16735it [00:06, 2580.98it/s]16995it [00:07, 2586.40it/s]17254it [00:07, 2561.13it/s]17517it [00:07, 2579.28it/s]17779it [00:07, 2590.24it/s]18042it [00:07, 2602.01it/s]18308it [00:07, 2615.64it/s]18573it [00:07, 2623.25it/s]18841it [00:07, 2637.49it/s]19110it [00:07, 2650.86it/s]19377it [00:07, 2653.25it/s]19445it [00:07, 2435.26it/s]
+valid_results_dict =  {'precision@10': 0.007628953458472458, 'precision@20': 0.006235278992028612, 'recall@10': 0.06379089985184097, 'recall@20': 0.10013063708383843, 'ndcg@10': 0.03484371661124062, 'ndcg@20': 0.04406858464169519}
+0it [00:00, ?it/s]227it [00:00, 2264.97it/s]461it [00:00, 2307.27it/s]692it [00:00, 2301.95it/s]923it [00:00, 2297.06it/s]1160it [00:00, 2319.01it/s]1392it [00:00, 2315.48it/s]1624it [00:00, 2289.48it/s]1854it [00:00, 2272.22it/s]2082it [00:00, 2268.41it/s]2314it [00:01, 2283.31it/s]2545it [00:01, 2288.65it/s]2774it [00:01, 2250.17it/s]3000it [00:01, 2225.87it/s]3223it [00:01, 2222.09it/s]3454it [00:01, 2246.23it/s]3692it [00:01, 2285.20it/s]3925it [00:01, 2296.29it/s]4164it [00:01, 2321.94it/s]4403it [00:01, 2337.81it/s]4646it [00:02, 2362.81it/s]4883it [00:02, 2340.39it/s]5118it [00:02, 2315.39it/s]5361it [00:02, 2349.13it/s]5598it [00:02, 2354.84it/s]5841it [00:02, 2374.19it/s]6079it [00:02, 2372.68it/s]6317it [00:02, 2363.92it/s]6564it [00:02, 2393.03it/s]6804it [00:02, 2377.09it/s]7051it [00:03, 2403.30it/s]7292it [00:03, 2404.34it/s]7533it [00:03, 2358.24it/s]7778it [00:03, 2382.50it/s]8022it [00:03, 2396.72it/s]8267it [00:03, 2408.87it/s]8508it [00:03, 2408.06it/s]8751it [00:03, 2414.14it/s]8998it [00:03, 2429.69it/s]9244it [00:03, 2436.89it/s]9492it [00:04, 2449.62it/s]9738it [00:04, 2451.05it/s]9985it [00:04, 2455.96it/s]10232it [00:04, 2459.22it/s]10481it [00:04, 2466.70it/s]10730it [00:04, 2470.74it/s]10980it [00:04, 2477.58it/s]11228it [00:04, 2470.63it/s]11478it [00:04, 2478.11it/s]11727it [00:04, 2480.50it/s]11976it [00:05, 2479.59it/s]12224it [00:05, 2479.10it/s]12480it [00:05, 2503.15it/s]12735it [00:05, 2515.04it/s]12991it [00:05, 2527.63it/s]13244it [00:05, 2525.19it/s]13500it [00:05, 2533.62it/s]13754it [00:05, 2526.15it/s]14007it [00:05, 2521.51it/s]14267it [00:05, 2544.15it/s]14526it [00:06, 2557.39it/s]14783it [00:06, 2559.82it/s]15042it [00:06, 2567.97it/s]15300it [00:06, 2569.15it/s]15557it [00:06, 2568.60it/s]15814it [00:06, 2568.75it/s]16076it [00:06, 2581.43it/s]16340it [00:06, 2597.19it/s]16600it [00:06, 2595.25it/s]16860it [00:06, 2578.60it/s]17118it [00:07, 2568.58it/s]17376it [00:07, 2567.93it/s]17636it [00:07, 2576.96it/s]17898it [00:07, 2587.65it/s]18167it [00:07, 2615.67it/s]18437it [00:07, 2639.00it/s]18710it [00:07, 2665.47it/s]18980it [00:07, 2672.78it/s]19250it [00:07, 2677.87it/s]19445it [00:07, 2450.70it/s]
+test_results_dict =  {'precision@10': 0.008066083826176212, 'precision@20': 0.006672409359732369, 'recall@10': 0.06490009450564864, 'recall@20': 0.10392320590469215, 'ndcg@10': 0.0361537835334129, 'ndcg@20': 0.04615595114384624}
+updated early_stop_test_results_dict =  {'precision@10': 0.008066083826176212, 'precision@20': 0.006672409359732369, 'recall@10': 0.06490009450564864, 'recall@20': 0.10392320590469215, 'ndcg@10': 0.0361537835334129, 'ndcg@20': 0.04615595114384624}
+epoch = 81	loss = 4186.0420	mf_loss = 0.0904	l2_loss = 188909.2812	updated_lr = 0.0044	epoch_time = 1.1153s	pcount = 0
+epoch = 82	loss = 4205.7705	mf_loss = 0.0937	l2_loss = 189309.3438	updated_lr = 0.0044	epoch_time = 1.1017s	pcount = 0
+epoch = 83	loss = 4073.8911	mf_loss = 0.0846	l2_loss = 187641.8125	updated_lr = 0.0043	epoch_time = 1.0962s	pcount = 0
+epoch = 84	loss = 3999.6301	mf_loss = 0.0784	l2_loss = 188425.9844	updated_lr = 0.0043	epoch_time = 1.0871s	pcount = 0
+epoch = 85	loss = 4058.1765	mf_loss = 0.0824	l2_loss = 188542.7188	updated_lr = 0.0043	epoch_time = 1.1071s	pcount = 0
+epoch = 86	loss = 3837.2966	mf_loss = 0.0787	l2_loss = 188858.1406	updated_lr = 0.0042	epoch_time = 1.0963s	pcount = 0
+epoch = 87	loss = 3975.9204	mf_loss = 0.0824	l2_loss = 189777.0312	updated_lr = 0.0042	epoch_time = 1.0932s	pcount = 0
+epoch = 88	loss = 3909.6650	mf_loss = 0.0767	l2_loss = 188333.4062	updated_lr = 0.0041	epoch_time = 1.0784s	pcount = 0
+epoch = 89	loss = 4071.2385	mf_loss = 0.0849	l2_loss = 189389.8438	updated_lr = 0.0041	epoch_time = 1.0978s	pcount = 0
+epoch = 90	loss = 3843.1897	mf_loss = 0.0812	l2_loss = 189084.2812	updated_lr = 0.0040	epoch_time = 1.0802s	pcount = 0
+epoch = 91	loss = 4016.8611	mf_loss = 0.0820	l2_loss = 190063.0938	updated_lr = 0.0040	epoch_time = 1.1125s	pcount = 0
+epoch = 92	loss = 4077.5229	mf_loss = 0.0927	l2_loss = 190005.3438	updated_lr = 0.0040	epoch_time = 1.0992s	pcount = 0
+epoch = 93	loss = 3977.1838	mf_loss = 0.0858	l2_loss = 190787.4688	updated_lr = 0.0039	epoch_time = 1.0781s	pcount = 0
+epoch = 94	loss = 3969.1758	mf_loss = 0.0857	l2_loss = 190110.2812	updated_lr = 0.0039	epoch_time = 1.1227s	pcount = 0
+epoch = 95	loss = 4094.7510	mf_loss = 0.0849	l2_loss = 188930.9062	updated_lr = 0.0038	epoch_time = 1.0966s	pcount = 0
+epoch = 96	loss = 3916.4641	mf_loss = 0.0821	l2_loss = 189769.5312	updated_lr = 0.0038	epoch_time = 1.0992s	pcount = 0
+epoch = 97	loss = 3883.6575	mf_loss = 0.0825	l2_loss = 190227.4062	updated_lr = 0.0038	epoch_time = 1.1199s	pcount = 0
+epoch = 98	loss = 3896.7598	mf_loss = 0.0814	l2_loss = 189371.8750	updated_lr = 0.0037	epoch_time = 1.1131s	pcount = 0
+epoch = 99	loss = 4047.4946	mf_loss = 0.0862	l2_loss = 188858.0938	updated_lr = 0.0037	epoch_time = 1.1007s	pcount = 0
+epoch = 100	loss = 4042.5173	mf_loss = 0.0845	l2_loss = 191039.3281	updated_lr = 0.0037	epoch_time = 1.1143s	pcount = 0
+
+Evaluation before epoch 100 ......
+0it [00:00, ?it/s]223it [00:00, 2228.16it/s]453it [00:00, 2267.11it/s]681it [00:00, 2270.34it/s]912it [00:00, 2283.97it/s]1147it [00:00, 2306.47it/s]1378it [00:00, 2299.82it/s]1608it [00:00, 2275.74it/s]1836it [00:00, 2263.60it/s]2063it [00:00, 2261.00it/s]2296it [00:01, 2280.55it/s]2526it [00:01, 2284.81it/s]2755it [00:01, 2246.89it/s]2980it [00:01, 2217.65it/s]3205it [00:01, 2225.26it/s]3439it [00:01, 2259.14it/s]3680it [00:01, 2302.22it/s]3912it [00:01, 2305.89it/s]4151it [00:01, 2329.87it/s]4389it [00:01, 2344.44it/s]4627it [00:02, 2352.65it/s]4863it [00:02, 2343.52it/s]5098it [00:02, 2340.65it/s]5336it [00:02, 2351.47it/s]5572it [00:02, 2346.34it/s]5815it [00:02, 2370.90it/s]6054it [00:02, 2374.33it/s]6292it [00:02, 2367.74it/s]6539it [00:02, 2395.91it/s]6779it [00:02, 2378.83it/s]7020it [00:03, 2386.67it/s]7259it [00:03, 2382.28it/s]7498it [00:03, 2336.28it/s]7738it [00:03, 2352.05it/s]7981it [00:03, 2374.80it/s]8225it [00:03, 2392.22it/s]8465it [00:03, 2388.28it/s]8710it [00:03, 2404.20it/s]8956it [00:03, 2420.67it/s]9200it [00:03, 2426.40it/s]9448it [00:04, 2440.59it/s]9695it [00:04, 2448.11it/s]9940it [00:04, 2437.59it/s]10184it [00:04, 2436.35it/s]10428it [00:04, 2435.59it/s]10677it [00:04, 2449.50it/s]10925it [00:04, 2458.06it/s]11171it [00:04, 2450.61it/s]11423it [00:04, 2469.13it/s]11670it [00:04, 2462.30it/s]11919it [00:05, 2469.89it/s]12166it [00:05, 2461.69it/s]12416it [00:05, 2469.89it/s]12673it [00:05, 2497.64it/s]12924it [00:05, 2499.65it/s]13180it [00:05, 2514.83it/s]13432it [00:05, 2503.08it/s]13685it [00:05, 2510.40it/s]13937it [00:05, 2483.34it/s]14196it [00:05, 2512.54it/s]14449it [00:06, 2516.34it/s]14701it [00:06, 2515.22it/s]14959it [00:06, 2531.89it/s]15214it [00:06, 2537.19it/s]15468it [00:06, 2518.15it/s]15720it [00:06, 2514.50it/s]15980it [00:06, 2538.04it/s]16238it [00:06, 2550.02it/s]16497it [00:06, 2559.62it/s]16753it [00:06, 2549.21it/s]17014it [00:07, 2566.17it/s]17271it [00:07, 2564.39it/s]17534it [00:07, 2581.86it/s]17798it [00:07, 2599.09it/s]18061it [00:07, 2605.63it/s]18327it [00:07, 2621.16it/s]18595it [00:07, 2637.92it/s]18864it [00:07, 2650.88it/s]19130it [00:07, 2652.70it/s]19396it [00:07, 2639.33it/s]19445it [00:07, 2436.22it/s]
+valid_results_dict =  {'precision@10': 0.007634096168680739, 'precision@20': 0.00625842118796587, 'recall@10': 0.06396305819833718, 'recall@20': 0.10041520038202992, 'ndcg@10': 0.03511268193075598, 'ndcg@20': 0.04441296867230004}
+0it [00:00, ?it/s]225it [00:00, 2248.37it/s]453it [00:00, 2262.35it/s]680it [00:00, 2238.81it/s]910it [00:00, 2258.85it/s]1143it [00:00, 2282.94it/s]1372it [00:00, 2268.55it/s]1599it [00:00, 2253.00it/s]1826it [00:00, 2256.16it/s]2052it [00:00, 2251.42it/s]2284it [00:01, 2271.90it/s]2512it [00:01, 2271.67it/s]2740it [00:01, 2241.54it/s]2965it [00:01, 2210.14it/s]3191it [00:01, 2223.01it/s]3424it [00:01, 2253.71it/s]3651it [00:01, 2257.83it/s]3877it [00:01, 2242.01it/s]4110it [00:01, 2266.02it/s]4342it [00:01, 2281.87it/s]4584it [00:02, 2320.28it/s]4820it [00:02, 2329.59it/s]5053it [00:02, 2328.13it/s]5295it [00:02, 2355.45it/s]5535it [00:02, 2367.11it/s]5775it [00:02, 2374.81it/s]6016it [00:02, 2384.06it/s]6255it [00:02, 2366.53it/s]6499it [00:02, 2388.13it/s]6738it [00:02, 2383.84it/s]6980it [00:03, 2394.11it/s]7220it [00:03, 1929.37it/s]7450it [00:03, 2024.14it/s]7682it [00:03, 2101.13it/s]7925it [00:03, 2189.52it/s]8169it [00:03, 2259.02it/s]8411it [00:03, 2304.08it/s]8657it [00:03, 2345.94it/s]8905it [00:03, 2382.86it/s]9149it [00:04, 2397.57it/s]9396it [00:04, 2416.76it/s]9644it [00:04, 2433.34it/s]9892it [00:04, 2445.18it/s]10139it [00:04, 2451.13it/s]10385it [00:04, 2449.50it/s]10634it [00:04, 2459.69it/s]10885it [00:04, 2473.16it/s]11133it [00:04, 2456.60it/s]11382it [00:04, 2465.74it/s]11629it [00:05, 2464.34it/s]11878it [00:05, 2471.55it/s]12127it [00:05, 2476.11it/s]12379it [00:05, 2488.24it/s]12637it [00:05, 2513.81it/s]12892it [00:05, 2521.96it/s]13145it [00:05, 2523.25it/s]13398it [00:05, 2524.80it/s]13654it [00:05, 2533.60it/s]13908it [00:05, 2519.90it/s]14166it [00:06, 2536.55it/s]14424it [00:06, 2546.97it/s]14683it [00:06, 2558.74it/s]14944it [00:06, 2571.27it/s]15205it [00:06, 2580.68it/s]15464it [00:06, 2562.49it/s]15723it [00:06, 2568.24it/s]15987it [00:06, 2587.61it/s]16247it [00:06, 2590.69it/s]16507it [00:06, 2586.96it/s]16769it [00:07, 2595.46it/s]17031it [00:07, 2601.91it/s]17294it [00:07, 2609.05it/s]17561it [00:07, 2625.88it/s]17828it [00:07, 2637.55it/s]18092it [00:07, 2638.20it/s]18356it [00:07, 2631.83it/s]18621it [00:07, 2637.15it/s]18892it [00:07, 2656.45it/s]

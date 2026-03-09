@@ -1,0 +1,109 @@
+# 频域去噪消融实验 - 分支说明
+
+## 实验目的
+验证SpectralConv（频域去噪模块）的有效性，通过对比有无SpectralConv时，模型在不同噪声水平下的性能表现。
+
+## 分支结构
+
+### 实验组（有SpectralConv）
+- **分支**: `migt/hyperparam-exp`
+- **使用方式**: 切换到分支后，再checkout到对应commit
+
+| Commit Hash | 噪声率 | Commit Message |
+|-------------|----------|---------------|
+| 199dbf2 | 0.3 | exp: 添加pre_spectrum_drop_rate支持，初始值=0.3 |
+| 3631840 | 0.6 | exp: 调整pre_spectrum_drop_rate=0.6 |
+| 3495e97 | 0.9 | exp: 调整pre_spectrum_drop_rate=0.9 |
+
+### 对照组（无SpectralConv）
+每个噪声率对应一个独立分支，直接切换到分支即可运行实验
+
+| 分支名称 | 噪声率 | Commit Hash | Commit Message |
+|---------|----------|-------------|---------------|
+| migt/ablation-no-spectrum-0.3 | 0.3 | 3a1c57e | ablation: 移除频域去噪模块，噪声率=0.3 |
+| migt/ablation-no-spectrum-0.6 | 0.6 | 715126a | ablation: 移除频域去噪模块，噪声率=0.6 |
+| migt/ablation-no-spectrum-0.9 | 0.9 | 4f1f3ea | ablation: 移除频域去噪模块，噪声率=0.9 |
+
+## 使用方法
+
+### 切换到实验组（有SpectralConv）
+```bash
+# 先切换到主分支
+git checkout migt/hyperparam-exp
+
+# 再切换到对应噪声率的commit
+git checkout 199dbf2  # 噪声率 0.3
+git checkout 3631840  # 噪声率 0.6
+git checkout 3495e97  # 噪声率 0.9
+```
+
+### 切换到对照组（无SpectralConv）
+```bash
+# 直接切换到对应的消融实验分支即可
+git checkout migt/ablation-no-spectrum-0.3  # 噪声率 0.3
+git checkout migt/ablation-no-spectrum-0.6  # 噪声率 0.6
+git checkout migt/ablation-no-spectrum-0.9  # 噪声率 0.9
+```
+
+## 运行实验
+```bash
+# 基本命令（切换到对应分支或commit后执行）
+python main.py --gpu 0 --seed 1 --dataset baby --result_dir results --method mig_gt
+```
+
+## 判断SpectralConv有效性的方法
+
+### 方法1：性能差值
+对于每个噪声率，计算：
+```
+性能提升 = 性能(有SpectralConv) - 性能(无SpectralConv)
+```
+
+**有效性的证据**：所有噪声率下，`性能提升 > 0`，且噪声越高，性能提升越大。
+
+### 方法2：噪声鲁棒性对比
+```
+性能衰减率 = (性能_clean - 性能_noisy) / 性能_clean × 100%
+```
+
+**有效性的证据**：有SpectralConv组的衰减率显著低于无SpectralConv组。
+
+### 方法3：可视化对比
+绘制两条曲线：
+- 曲线1（蓝线）：pre_spectrum_drop_rate → Recall/NDCG（有SpectralConv）
+- 曲线2（红线）：pre_spectrum_drop_rate → Recall/NDCG（无SpectralConv）
+
+**有效性的直观证据**：蓝线明显高于红线，且随着噪声增加，两条曲线的gap扩大。
+
+## 实验对比矩阵
+
+| 噪声率 | 有SpectralConv | 分支/Commit | 无SpectralConv | 分支/Commit | 性能对比 |
+|---------|--------------|--------------|----------------|--------------|----------|
+| 0.3 | ✓ | migt/hyperparam-exp @ 199dbf2 | ✗ | migt/ablation-no-spectrum-0.3 | `性能(199dbf2) vs 性能(3a1c57e)` |
+| 0.6 | ✓ | migt/hyperparam-exp @ 3631840 | ✗ | migt/ablation-no-spectrum-0.6 | `性能(3631840) vs 性能(715126a)` |
+| 0.9 | ✓ | migt/hyperparam-exp @ 3495e97 | ✗ | migt/ablation-no-spectrum-0.9 | `性能(3495e97) vs 性能(4f1f3ea)` |
+
+## 代码修改说明
+
+对照组（无SpectralConv）的修改：
+- **文件**: `mirf_gt.py`
+- **类**: `MIGGT`
+- **方法**: `forward`
+- **位置**: 第346行
+- **修改内容**: 注释掉 `self.sc.spectrum_convolution()` 调用
+
+修改前：
+```python
+item_v_feat = self.pre_spectrum_dropout(item_v_feat)
+item_t_feat = self.pre_spectrum_dropout(item_t_feat)
+item_v_feat, item_t_feat, f_t_feat = self.sc.spectrum_convolution(item_v_feat, item_t_feat)
+```
+
+修改后：
+```python
+item_v_feat = self.pre_spectrum_dropout(item_v_feat)
+item_t_feat = self.pre_spectrum_dropout(item_t_feat)
+# ablation: 移除SpectralConv模块，测试无频域去噪的效果
+# item_v_feat, item_t_feat, f_t_feat = self.sc.spectrum_convolution(item_v_feat, item_t_feat)
+pass
+```

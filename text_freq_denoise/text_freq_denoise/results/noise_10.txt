@@ -1,0 +1,25 @@
+================================================================================
+噪声文本（噪声水平: 10%）
+================================================================================
+
+原始文本:
+Introducing our premium collection of baby essentials designed to make parenting easier and more enjoyable.
+Our organic cotton baby clothes are crafted from 100% GOTS-certified organic cotton, ensuring the softest touch against your baby's delicate skin.
+The ultra-soft baby blanket features temperature-regulating technology to keep your little one comfortable year-round.
+Our ergonomically designed baby carrier provides optimal support for both parent and baby, with multiple carrying positions to adapt as your child grows.
+The modern baby stroller combines lightweight aluminum construction with smooth suspension for effortless navigation on any terrain.
+Our convertible baby crib transforms from a cozy bassinet to a toddler bed, providing years of use.
+The baby monitor features crystal-clear HD video, two-way audio, and smart movement tracking for peace of mind.
+
+噪声文本:
+Introducing our pemium collec#t[ion of baby essen:iFls designd t4o m,ake pajrCtingeabieQ and more e?njoyable.
+MOu organic cotton balby clotres ar4craftVed from 100% GOTS-U+rti&fied organic cotton, ensufrig the sofest touch gainst+ your baby's deliKate skin.
+The ultr=-sot baby blanket features temperature6-reg}latin techno"logy `o keep you: Rittle one comfortable yCear-xoud.
+Our ergonomica0lly designOd baby carrier provides optimal supplort for b;oth areWt and baby, with mucKiple c+rrying positions to aOapt a_ your child gro&ws.
+The modern bby stroller ombines lig\weight aluminum conwtructiQl% witt s"oothsuspensioLn f?r effortless najigation on an erraiYn.
+Opr converible baby crib transVoPms froma cozybassinet to a to,^ler ubed, rovidin years of use.The baby moniworF features crystal-cler HD video, two-way audio, and smart movement tracking for pevcue of mind.
+
+文本对比（前100字符）:
+原始: Introducing our premium collection of baby essentials designed to make parenting easier and more enj
+噪声: Introducing our pemium collec#t[ion of baby essen:iFls designd t4o m,ake pajrCtingeabieQ and more e?
+

@@ -1,0 +1,17 @@
+# 三个测试commit的切换方法
+
+# 1. 只启用图对比学习 (7d51a3d)
+git checkout 7d51a3d
+python main.py --dataset baby --method mig_gt
+
+# 2. 只启用对齐模块 (ca0dd3f)
+git checkout ca0dd3f
+python main.py --dataset baby --method mig_gt
+
+# 3. 只启用特征掩码 (97f9344)
+git checkout 97f9344
+python main.py --dataset baby --method mig_gt
+
+# 4. 基准：启用所有三个模块 (b188bd0)
+git checkout b188bd0
+python main.py --dataset baby --method mig_gt

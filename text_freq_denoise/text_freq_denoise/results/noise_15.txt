@@ -1,0 +1,26 @@
+================================================================================
+噪声文本（噪声水平: 15%）
+================================================================================
+
+原始文本:
+Introducing our premium collection of baby essentials designed to make parenting easier and more enjoyable.
+Our organic cotton baby clothes are crafted from 100% GOTS-certified organic cotton, ensuring the softest touch against your baby's delicate skin.
+The ultra-soft baby blanket features temperature-regulating technology to keep your little one comfortable year-round.
+Our ergonomically designed baby carrier provides optimal support for both parent and baby, with multiple carrying positions to adapt as your child grows.
+The modern baby stroller combines lightweight aluminum construction with smooth suspension for effortless navigation on any terrain.
+Our convertible baby crib transforms from a cozy bassinet to a toddler bed, providing years of use.
+The baby monitor features crystal-clear HD video, two-way audio, and smart movement tracking for peace of mind.
+
+噪声文本:
+Intro8uing our premium collepcion o` babY e+s{entials deshiged tR make pareVtingK easier a9d mogrne enjoyable*
+Our organ{c cotton ba)y clothes ae _rated frm 100C% /OTS-certifQid orgnic cotto, ensurin he sof7et to<ch agaiZst you?r bab	%'s delicate skoinY.
+The ultra-soft bbyblank9t feaurs tem:erDture-regulating technology &2o keep you9 littleone comYortable cyean-ro[n+.
+Oxr ergon~omically des6igned baby carier provies opRimal support or both pxrent and baby, wiUth mltiple carryingp^sit4ions to adapt as your child grDws.
+The modern baby strolleh combines lighwe/ight aluminvm constructi[ with sm*o@h s,spension for effortless navigation oLn aEny terrain.
+Kr converti=le &{aby crib t|ansform from a coTz bas	inet to a joddler bd, providing years ouse!
+The baby m?nito6r features cr_ygstal-cleazre HD ^eo, two-}ay aud<o, and osSart moveme>t cking fop peace of min_.
+
+文本对比（前100字符）:
+原始: Introducing our premium collection of baby essentials designed to make parenting easier and more enj
+噪声: Intro8uing our premium collepcion o` babY e+s{entials deshiged tR make pareVtingK easier a9d mogrne 
+
